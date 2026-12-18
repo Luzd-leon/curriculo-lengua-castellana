@@ -1,1 +1,776 @@
-[]
+[
+  {
+    "id": "MALLA-1-P1",
+    "grado": "1°",
+    "periodo": 1,
+    "topico_generativo": "¿Cómo funcionan los sistemas de significación y cómo permiten la expresión de ideas acerca del mundo haciendo que los demás entiendan?",
+    "ambitos_conceptuales": [
+      "Oralidad, imagen y escritura: tradición oral, código alfabético (vocales y consonantes m, p, s, l, t, n)",
+      "Hablar, leer y escribir: conversación, sentido de la escritura, tarjeta, lectura de imágenes",
+      "El placer de leer, escuchar y expresar: rimas, canciones y cuentos (pronunciación y entonación)",
+      "Inclusión social y educativa: escucha activa, vocabulario pertinente y diversidad cultural"
+    ],
+    "desempenos": [
+      "Reconoce y discrimina las vocales y las letras trabajadas en clase (m, p, s, r, t, l).",
+      "Comprende que la oralidad y la escritura son formas de comunicación y realiza escritos de más de dos oraciones sin ayuda.",
+      "Lee comprensivamente textos de imágenes y textos de tres oraciones, con buen ritmo y entonación.",
+      "Produce proposiciones con adecuada concordancia sujeto-verbo y uso de conectores.",
+      "Narra acontecimientos de manera precisa manteniendo la secuencia lógica y temporal."
+    ]
+  },
+  {
+    "id": "MALLA-1-P2",
+    "grado": "1°",
+    "periodo": 2,
+    "topico_generativo": "¿Cómo podemos comunicarnos con otras personas y qué nos quieren decir a través de lo que escriben?",
+    "ambitos_conceptuales": [
+      "Tradición oral: adivinanzas y poemas; imágenes, señales, símbolos y pictogramas",
+      "Tipología textual: la carta e inicio de textos descriptivos",
+      "Código alfabético: consonantes (d, c, q, b, v, r, j, f) y coherencia de género y número",
+      "Derechos y deberes de quienes se comunican; ritmo, pronunciación y entonación"
+    ],
+    "desempenos": [
+      "Maneja adecuadamente el renglón, el cuaderno y el trazo de cada letra.",
+      "Produce escritos de uno a dos párrafos utilizando el alfabeto y sus combinaciones.",
+      "Lee comprensivamente textos de un párrafo y textos escritos apoyándose en pictogramas.",
+      "Formula adivinanzas, recita poemas y realiza dramatizaciones con expresión corporal.",
+      "Solicita la palabra, respeta los turnos de habla y valora la lectura como fuente de placer."
+    ]
+  },
+  {
+    "id": "MALLA-1-P3",
+    "grado": "1°",
+    "periodo": 3,
+    "topico_generativo": "¿Cómo me comunico?",
+    "ambitos_conceptuales": [
+      "Tradición oral: leyendas, refranes, trabalenguas y cuentos",
+      "Imágenes: señales, gestos, símbolos y signos usados en la ciudad",
+      "Tipología textual: historietas y consolidación de textos descriptivos (mayúsculas, coma, punto)",
+      "Código alfabético: consonantes (g, ñ, ch, ll, y, z, k, h, w) e inicio de mapas conceptuales"
+    ],
+    "desempenos": [
+      "Explica en qué consisten los sistemas de comunicación (oralidad, imagen y escritura) de su entorno.",
+      "Produce textos sobre vivencias y describe gráficas empleando varias palabras.",
+      "Recita en público rimas, refranes y trabalenguas; escribe correctamente su nombre completo.",
+      "Conoce leyendas, señales y símbolos, y los representa a través de historietas.",
+      "Aprecia la diversidad lingüística de su región y conoce expresiones de distintas regiones del país."
+    ]
+  },
+  {
+    "id": "MALLA-1-P4",
+    "grado": "1°",
+    "periodo": 4,
+    "topico_generativo": "¿Pienso y luego me comunico para relacionarme con los demás con respeto? ¿Palabras que acarician y que hacen daño?",
+    "ambitos_conceptuales": [
+      "Tradición oral familiar, cuentos de hadas y señales/símbolos usados en la escuela",
+      "Sentido de la escritura: cuentos, combinaciones y producción de dos párrafos o más",
+      "Lectura de textos escritos y situaciones audiovisuales",
+      "Inclusión social y educativa: derechos, deberes y regulación de la conducta mediante el lenguaje"
+    ],
+    "desempenos": [
+      "Identifica avisos presentes en el entorno como portadores de información.",
+      "Identifica personajes protagónicos e idea principal, y crea cuentos a partir de personajes dados.",
+      "Escribe cuentos y descripciones de más de dos párrafos de forma coherente.",
+      "Asume los derechos y deberes de quienes comunican, respetando el turno de la palabra.",
+      "Utiliza el lenguaje para regular su conducta en distintos tipos de interacción con los demás."
+    ]
+  },
+  {
+    "id": "MALLA-2-P1",
+    "grado": "2°",
+    "periodo": 1,
+    "topico_generativo": "¿Nos comunicamos? ¿Cómo lo hacemos?",
+    "ambitos_conceptuales": [
+      "Oralidad, lectura y escritura; textos informativos; señales y símbolos del entorno inmediato",
+      "Texto descriptivo y texto poético (poesía, trabalenguas, adivinanzas)",
+      "Desarrollo del pensamiento: atención, observación, percepción, memoria y descripción"
+    ],
+    "desempenos": [
+      "Conoce y da cuenta de las distintas formas para comunicarse en su entorno (oral, escrita, gráfica, gestual).",
+      "Escribe textos propios (oraciones y descripciones) usando el alfabeto completo a partir de imágenes y experiencias.",
+      "Lee textos poéticos cortos, los aprende y los recita adecuadamente.",
+      "Presta atención a las explicaciones, lecturas e instrucciones para el desarrollo de la clase."
+    ]
+  },
+  {
+    "id": "MALLA-2-P2",
+    "grado": "2°",
+    "periodo": 2,
+    "topico_generativo": "¿Nos comunicamos? ¿Cómo lo hacemos?",
+    "ambitos_conceptuales": [
+      "Textos informativos (afiches y avisos) y señales de la comunidad y la escuela",
+      "Texto narrativo (carta, historieta) y cuentos clásicos de hadas",
+      "Gramática: sustantivo, género (femenino/masculino) y número (singular/plural)"
+    ],
+    "desempenos": [
+      "Escribe cuentos e historietas con adecuada separación de palabras, signos de puntuación y ortografía.",
+      "Comprende la función del sustantivo y sus accidentes de género y número.",
+      "Lee comprensivamente, con buen ritmo y entonación, diversos textos informativos (afiches y avisos).",
+      "Escucha con atención la lectura de cuentos y explica lo que comprendió de estos."
+    ]
+  },
+  {
+    "id": "MALLA-2-P3",
+    "grado": "2°",
+    "periodo": 3,
+    "topico_generativo": "¿Nos comunicamos? ¿Cómo lo hacemos?",
+    "ambitos_conceptuales": [
+      "Textos informativos (carteles y carteleras) y señales de tránsito",
+      "Cuento, poesía, mitos y leyendas de la tradición oral colombiana",
+      "Gramática y semántica: adjetivos, artículos, sinónimos y antónimos",
+      "Estrategias lectoras: predicción, recuento, parafraseo y relectura"
+    ],
+    "desempenos": [
+      "Escribe resúmenes y toma apuntes con adecuada separación de palabras, puntuación y ortografía.",
+      "Comprende y usa adjetivos, artículos, sinónimos y antónimos en sus escritos.",
+      "Lee comprensivamente carteleras y carteles con buen ritmo y entonación.",
+      "Escucha y explica cuentos, mitos y leyendas de la tradición oral colombiana."
+    ]
+  },
+  {
+    "id": "MALLA-2-P4",
+    "grado": "2°",
+    "periodo": 4,
+    "topico_generativo": "¿Nos comunicamos? ¿Cómo lo hacemos?",
+    "ambitos_conceptuales": [
+      "Textos informativos (noticias de prensa y documentales) y señales internacionales",
+      "Literatura: fábulas, mitos de creación y leyendas colombianas",
+      "Gramática: el verbo y organización de ideas mediante mapas mentales"
+    ],
+    "desempenos": [
+      "Escribe textos de más de tres párrafos (resúmenes, historias) manteniendo el hilo conductor y buena ortografía.",
+      "Comprende que los verbos expresan acciones en sus producciones.",
+      "Lee comprensivamente noticias de prensa y documentales.",
+      "Escucha textos informativos y literarios y explica lo comprendido."
+    ]
+  },
+  {
+    "id": "MALLA-3-P1",
+    "grado": "3°",
+    "periodo": 1,
+    "topico_generativo": "¿Cómo se han comunicado los seres humanos a través del tiempo?",
+    "ambitos_conceptuales": [
+      "Género narrativo: estructura (inicio, nudo y desenlace)",
+      "Cuento y fábula",
+      "Elementos de la narración (personajes, tiempo, espacio)"
+    ],
+    "desempenos": [
+      "Comprende textos escritos e icónicos sencillos.",
+      "Reconoce la oralidad, la imagen, la lectura y la escritura como sistemas para comunicarse.",
+      "Elabora textos sencillos de manera oral, escrita y gráfica.",
+      "Muestra interés por leer y escribir textos narrativos teniendo en cuenta su estructura y elementos."
+    ]
+  },
+  {
+    "id": "MALLA-3-P2",
+    "grado": "3°",
+    "periodo": 2,
+    "topico_generativo": "¿Cómo podemos comunicarnos con otras personas y qué nos quieren decir a través de lo que escriben?",
+    "ambitos_conceptuales": [
+      "La descripción: etopéyica, prosopográfica, retrato y topográfica",
+      "Oraciones con correspondencia de número, género, sustantivos y artículo"
+    ],
+    "desempenos": [
+      "Realiza descripciones etopéyicas, prosopográficas, retratos y topográficas.",
+      "Decodifica mensajes y se comunica a través del texto escrito narrando acontecimientos.",
+      "Produce textos orales y escritos que responden a diversas necesidades comunicativas.",
+      "Demuestra compromiso con la buena comunicación."
+    ]
+  },
+  {
+    "id": "MALLA-3-P3",
+    "grado": "3°",
+    "periodo": 3,
+    "topico_generativo": "¿Cómo podemos conocer a otras personas y lo que han hecho a través del tiempo?",
+    "ambitos_conceptuales": [
+      "Exploración literaria: biografía, pictogramas y cuento",
+      "Comprensión de lectura",
+      "Ortografía"
+    ],
+    "desempenos": [
+      "Identifica y relaciona al autor con sus obras abordando características del contexto histórico.",
+      "Produce textos orales que responden a distintos propósitos comunicativos.",
+      "Demuestra agrado e interés por conocer acerca de personajes literarios."
+    ]
+  },
+  {
+    "id": "MALLA-3-P4",
+    "grado": "3°",
+    "periodo": 4,
+    "topico_generativo": "¿Cómo pensamos y cómo podemos dar cuenta de lo que sabemos?",
+    "ambitos_conceptuales": [
+      "Exploración literaria: el diálogo, las adivinanzas y los refranes",
+      "Comprensión de lectura",
+      "Ortografía y herramientas gramaticales"
+    ],
+    "desempenos": [
+      "Desarrolla la memoria y expresa sus opiniones demostrando comprensión de los temas.",
+      "Reconoce y aplica las herramientas gramaticales trabajadas.",
+      "Se compromete con su desarrollo cognitivo."
+    ]
+  },
+  {
+    "id": "MALLA-4-P1",
+    "grado": "4°",
+    "periodo": 1,
+    "topico_generativo": "¿Cómo se han comunicado los seres humanos a través del tiempo?",
+    "ambitos_conceptuales": [
+      "Exploración literaria: la narración, secuencia narrativa, clases de narrador y elementos narrativos",
+      "Lingüística, comprensión de lectura y ortografía"
+    ],
+    "desempenos": [
+      "Reconoce y diferencia el género narrativo de los demás géneros literarios.",
+      "Identifica la secuencia narrativa, las clases de narrador y los elementos de la narración."
+    ]
+  },
+  {
+    "id": "MALLA-4-P2",
+    "grado": "4°",
+    "periodo": 2,
+    "topico_generativo": "¿Cómo podemos comunicarnos con otras personas y qué nos quieren decir a través de lo que escriben?",
+    "ambitos_conceptuales": [
+      "Ética de la comunicación, medios de comunicación y otros sistemas simbólicos",
+      "Periódico, jeroglíficos, pictogramas, cine, televisión, historieta y revista",
+      "Comprensión de lectura y ortografía"
+    ],
+    "desempenos": [
+      "Analiza la función de los medios de comunicación y otros sistemas simbólicos (historieta, cine, periódico).",
+      "Aplica principios de la ética de la comunicación en sus interacciones."
+    ]
+  },
+  {
+    "id": "MALLA-4-P3",
+    "grado": "4°",
+    "periodo": 3,
+    "topico_generativo": "¿Cómo podemos conocer a otras personas y lo que han hecho a través del tiempo?",
+    "ambitos_conceptuales": [
+      "La descripción en la narración (prosopografía y etopeya)",
+      "Categorías gramaticales: sustantivo, artículos definidos e indefinidos, adjetivos",
+      "Género lírico, género dramático y diferencia entre géneros"
+    ],
+    "desempenos": [
+      "Diferencia los géneros narrativo, lírico y dramático según sus características.",
+      "Emplea adecuadamente sustantivos, artículos y adjetivos en textos descriptivos."
+    ]
+  },
+  {
+    "id": "MALLA-4-P4",
+    "grado": "4°",
+    "periodo": 4,
+    "topico_generativo": "¿Cómo pensamos y cómo podemos dar cuenta de lo que sabemos?",
+    "ambitos_conceptuales": [
+      "Autorretrato, texto expositivo y relato",
+      "Expresión oral: mesa redonda, exposición, declamación de poemas y expresión de criterios",
+      "Comprensión de lectura y ortografía"
+    ],
+    "desempenos": [
+      "Produce autorretratos, relatos y textos expositivos claros y coherentes.",
+      "Participa activamente en mesas redondas, exposiciones y declamación de poemas expresando sus criterios."
+    ]
+  },
+  {
+    "id": "MALLA-5-P1",
+    "grado": "5°",
+    "periodo": 1,
+    "topico_generativo": "¿Solo las palabras me permiten conocer y comunicarme con el mundo? El mágico mundo de los signos y los símbolos.",
+    "ambitos_conceptuales": [
+      "Elementos de la comunicación, lenguaje no verbal; diferencias entre lenguaje, lengua y habla",
+      "Géneros literarios: textos narrativos, líricos y dramáticos; tiempo y espacio",
+      "Estructura de la oración y categorías gramaticales (verbo, sustantivo, adjetivo, adverbio)",
+      "Textos descriptivos y clasificación de las palabras según el acento"
+    ],
+    "desempenos": [
+      "Comprende la diferencia y la importancia de la lengua, el lenguaje y el habla, y los ejemplifica.",
+      "Lee textos narrativos, reconoce sus elementos y los incorpora en sus producciones.",
+      "Identifica y diferencia las categorías gramaticales dentro de un texto y explica su función.",
+      "Realiza actividades de corrección y reescritura aplicando normas de caligrafía y ortografía."
+    ]
+  },
+  {
+    "id": "MALLA-5-P2",
+    "grado": "5°",
+    "periodo": 2,
+    "topico_generativo": "¿Cómo puedo plasmar mi mundo en palabras y que otros me entiendan? ¡Pequeños escritores, gran imaginación!",
+    "ambitos_conceptuales": [
+      "Producción textual: cohesión, coherencia, enlaces, conectores, el párrafo, descripción y texto instructivo",
+      "Literatura: narración literaria y tradición oral (cuento, fábula, mito y leyenda)",
+      "Gramática y ortografía: la oración, uso de c/s/z, b/v, mayúscula y signos de puntuación"
+    ],
+    "desempenos": [
+      "Compara textos descriptivos e instructivos teniendo en cuenta sus elementos constitutivos.",
+      "Lee y escribe cuentos, fábulas, mitos y leyendas, estableciendo relaciones entre ellos.",
+      "Identifica y aplica las clases de descripción (prosopografía, etopeya, retrato y topografía).",
+      "Escribe textos coherentes empleando adecuadamente elementos gramaticales y ortográficos."
+    ]
+  },
+  {
+    "id": "MALLA-5-P3",
+    "grado": "5°",
+    "periodo": 3,
+    "topico_generativo": "¿Cómo es el cuento de mi cultura? Uso del lenguaje como medio de inclusión y respeto hacia las diferencias.",
+    "ambitos_conceptuales": [
+      "Producción textual: texto informativo (reportaje/artículo periodístico), análisis estructural e inferencia",
+      "Literatura: la novela, la historieta, figuras literarias, neologismos y jergas",
+      "Narración histórica: el diario, la crónica y la biografía",
+      "Gramática y ortografía: preposiciones, conjunciones, oración simple; uso de h, ll/y, j/g"
+    ],
+    "desempenos": [
+      "Comprende y produce textos informativos e instructivos mediante estrategias de búsqueda de información.",
+      "Identifica la estructura de la narración histórica y construye crónicas y biografías.",
+      "Reconoce las características de la novela y redacta un capítulo breve.",
+      "Realiza historietas manteniendo orden, coherencia y relación de sentido entre texto y gráfico."
+    ]
+  },
+  {
+    "id": "MALLA-5-P4",
+    "grado": "5°",
+    "periodo": 4,
+    "topico_generativo": "¿Cómo puedo organizar mis ideas para expresarme con sentido a través de la literatura?",
+    "ambitos_conceptuales": [
+      "Textos argumentativos y expositivos; la prensa y su función",
+      "Género lírico: poesía, composiciones líricas y figuras literarias",
+      "Medios de comunicación masiva, televisión, carta, correo electrónico y anuncio publicitario",
+      "Técnicas grupales, códigos no lingüísticos, actos del habla y signos de interrogación/exclamación"
+    ],
+    "desempenos": [
+      "Expone sus ideas de manera coherente usando materiales de apoyo.",
+      "Compara textos narrativos, líricos y dramáticos; diferencia rima, verso, estrofa y ritmo.",
+      "Comprende las figuras literarias y las emplea en la creación de poemas y caligramas.",
+      "Caracteriza los medios de comunicación masiva y selecciona información para crear nuevos textos."
+    ]
+  }, {
+    "id": "MALLA-6-P1",
+    "grado": "6°",
+    "periodo": 1,
+    "topico_generativo": "¿Cuánto valgo? ¿Cómo y qué se puede aprender construyendo y compartiendo mi Historia de Vida?",
+    "ambitos_conceptuales": [
+      "Descripción y de la sílaba a la palabra",
+      "Lenguaje, lengua y habla; signos y símbolos del lenguaje",
+      "Texto narrativo: partes y elementos de la narración",
+      "Gramática y ortografía: uso de la mayúscula; categorías gramaticales (sustantivo, adjetivo y verbo)"
+    ],
+    "desempenos": [
+      "Comprende la diferencia y la importancia de lengua, lenguaje y habla, y los ejemplifica.",
+      "Reconoce los elementos de la narración y los incorpora en la producción de textos narrativos.",
+      "Identifica y diferencia las categorías gramaticales vistas en clase dentro de un texto.",
+      "Realiza diversos tipos de descripción oral o escrita de manera detallada.",
+      "Propone hipótesis de interpretación de otros sistemas simbólicos."
+    ]
+  },
+  {
+    "id": "MALLA-6-P2",
+    "grado": "6°",
+    "periodo": 2,
+    "topico_generativo": "¿Cuánto valgo? ¡La lectura y la posibilidad de crear mundos e historias maravillosas!",
+    "ambitos_conceptuales": [
+      "Funciones del lenguaje y narración oral",
+      "Texto narrativo: cuento, fábula y narraciones fantásticas",
+      "La tradición oral: mito, leyenda, copla, refranes y proverbios",
+      "Gramática y ortografía: signos de puntuación; clases de palabras (antónimos, sinónimos, polisémicas, homógrafas y homófonas)"
+    ],
+    "desempenos": [
+      "Reconoce las características de las diversas clases de textos narrativos y de la tradición oral (mitos, leyendas y cuentos cortos).",
+      "Identifica y diferencia sinónimos, antónimos, homónimas y parónimas comprendiendo su función en el texto.",
+      "Identifica y diferencia el adjetivo y el verbo dentro de un texto.",
+      "Establece relaciones entre textos narrativos en cuanto a temas, personajes y tipos de lenguaje.",
+      "Propone hipótesis de interpretación del signo en sus diferentes contextos."
+    ]
+  },
+  {
+    "id": "MALLA-6-P3",
+    "grado": "6°",
+    "periodo": 3,
+    "topico_generativo": "¿Cuánto valgo? La poesía: La forma, las palabras y la expresión elocuente para conquistar",
+    "ambitos_conceptuales": [
+      "Género lírico: texto poético, declamación, odas, canciones, sonetos y coplas",
+      "El texto expositivo e informativo",
+      "El texto periodístico: la entrevista",
+      "Gramática y ortografía: signos de puntuación, adverbio, conjunción y preposición"
+    ],
+    "desempenos": [
+      "Lee (declama) de manera comprensiva, valora, interpreta y crea textos del género lírico.",
+      "Produce textos orales teniendo en cuenta la entonación, la articulación y la organización de ideas.",
+      "Conoce y construye textos expositivos e informativos (carta, noticia, entrevista, folletos).",
+      "Elabora entrevistas seleccionando preguntas y ejes de indagación pertinentes.",
+      "Identifica la finalidad de los signos de puntuación y los usa correctamente."
+    ]
+  },
+  {
+    "id": "MALLA-6-P4",
+    "grado": "6°",
+    "periodo": 4,
+    "topico_generativo": "Conozco características del teatro. Oralidad y corporalidad: Expongo y argumento lo que me gusta",
+    "ambitos_conceptuales": [
+      "Género dramático o teatral: teatro, stand up comedy, comedia y el vestuario",
+      "Texto expositivo y texto argumentativo",
+      "Medios de comunicación masiva",
+      "Gramática y sintaxis: partes y elementos de la oración; presentación de trabajos escritos (Normas ICONTEC)"
+    ],
+    "desempenos": [
+      "Compara textos líricos y dramáticos e identifica formas teatrales (tragedia, comedia y drama).",
+      "Desarrolla habilidades de expresión oral y corporal a través del género dramático.",
+      "Reconoce las características de los medios de comunicación masiva, su función y sus alcances.",
+      "Reconoce en la oración las diferentes categorías gramaticales y sus componentes.",
+      "Elabora trabajos escritos teniendo en cuenta las normas ICONTEC actualizadas."
+    ]
+  },
+  {
+    "id": "MALLA-7-P1",
+    "grado": "7°",
+    "periodo": 1,
+    "topico_generativo": "Creo a partir de mis vivencias",
+    "ambitos_conceptuales": [
+      "Narración oral y texto narrativo",
+      "Componentes de la lengua",
+      "La narrativa y la tradición oral",
+      "Los símbolos y las señales"
+    ],
+    "desempenos": [
+      "Elabora un plan textual organizando los elementos para producir un texto narrativo.",
+      "Investiga y crea textos de tradición oral y los asocia con el desarrollo de la literatura.",
+      "Interpreta de manera eficaz los textos y genera relaciones de semejanza y diferencia.",
+      "Reconoce el uso de otros sistemas simbólicos en situaciones reales de comunicación."
+    ]
+  },
+  {
+    "id": "MALLA-7-P2",
+    "grado": "7°",
+    "periodo": 2,
+    "topico_generativo": "Utilizo mi lenguaje corporal como fuente de creación narrativa",
+    "ambitos_conceptuales": [
+      "Exposición oral y texto expositivo (estructura, comparaciones y relaciones causa-efecto)",
+      "Componentes de la lengua: pronombre, concordancia sujeto-predicado y oraciones con verbos impersonales",
+      "La novela (aventuras y policíaca) y recursos narrativos (descripción, diálogo y figuras retóricas)",
+      "La pantomima: elementos, clases y comunicación"
+    ],
+    "desempenos": [
+      "Reconoce características formales del texto expositivo y crea textos orales y escritos coherentes.",
+      "Caracteriza morfológicamente la oración y establece la concordancia entre sus partes.",
+      "Comprende elementos constitutivos de obras literarias (novela, diario y crónica) y elabora hipótesis sobre su sentido global.",
+      "Utiliza su cuerpo como herramienta de expresión y confronta sus intervenciones respetuosamente."
+    ]
+  },
+  {
+    "id": "MALLA-7-P3",
+    "grado": "7°",
+    "periodo": 3,
+    "topico_generativo": "Desarrollo mis dotes de presentador",
+    "ambitos_conceptuales": [
+      "Informe oral y texto informativo (el acta, la carta, la reseña de libro y de película)",
+      "Componentes de la lengua: complementos directo e indirecto, pronombres de complemento, prefijos y sufijos",
+      "La lírica: elementos y evolución (Antigüedad, Edad Media, Renacimiento, Romántica, Modernista y Contemporánea)",
+      "Los anuncios en los medios masivos de comunicación"
+    ],
+    "desempenos": [
+      "Identifica las características formales y contextuales de un texto informativo y produce reseñas.",
+      "Reconoce la función de los complementos directos e indirectos en la oración gramatical.",
+      "Identifica los elementos líricos en obras de diferentes temáticas y épocas.",
+      "Expone oralmente temas de interés general y asume actitudes críticas frente a los anuncios en medios masivos."
+    ]
+  },
+  {
+    "id": "MALLA-7-P4",
+    "grado": "7°",
+    "periodo": 4,
+    "topico_generativo": "Expongo mi punto de vista y lo defiendo con argumentos",
+    "ambitos_conceptuales": [
+      "Argumentación oral y texto argumentativo (idea central, argumentos y conclusión)",
+      "Componentes de la lengua: complementos circunstanciales (tiempo, lugar, modo) y atributivos",
+      "La dramática: elementos del teatro y evolución (Antigüedad, Renacimiento, Barroco español y moderno)",
+      "Las etiquetas y la convencionalidad del signo"
+    ],
+    "desempenos": [
+      "Argumenta a favor o en contra de una opinión siguiendo cánones de respeto.",
+      "Identifica la estructura y características de los textos argumentativos y propone hipótesis de interpretación.",
+      "Reconoce el teatro y sus elementos desde la época antigua hasta la moderna y escribe una obra teatral.",
+      "Reconoce la importancia de interpretar asertivamente códigos no verbales y etiquetas."
+    ]
+  },
+  {
+    "id": "MALLA-8-P1",
+    "grado": "8°",
+    "periodo": 1,
+    "topico_generativo": "Conozco la historia colombiana, tomo conciencia de mis actos",
+    "ambitos_conceptuales": [
+      "El texto narrativo: crónica deportiva, cultural y social",
+      "Gramática textual: definición y clases de párrafo (introducción, enlace y conclusión)",
+      "Componentes de la lengua: oraciones compuestas coordinadas, neologismos y uso del punto y coma",
+      "Narrativa colombiana de los orígenes a la Colonia y la televisión como influencia social"
+    ],
+    "desempenos": [
+      "Identifica en una conversación cotidiana los elementos de la comunicación y sus roles.",
+      "Escribe párrafos y construye una crónica identificando el suceso central, la cronología y la información complementaria.",
+      "Reconoce las principales características de la narrativa colombiana de los orígenes a la Colonia.",
+      "Analiza la influencia social de la televisión y comprende factores sociales y culturales del lenguaje no verbal."
+    ]
+  },
+  {
+    "id": "MALLA-8-P2",
+    "grado": "8°",
+    "periodo": 2,
+    "topico_generativo": "Argumento de manera crítica la información dada por los medios masivos de comunicación",
+    "ambitos_conceptuales": [
+      "El texto expositivo: estructura, recursos y artículo de divulgación",
+      "Gramática textual: párrafos con ideas explícitas/implícitas, inductivos y deductivos",
+      "Componentes de la lengua: oraciones en voz activa y pasiva; uso de la coma",
+      "Narrativa colombiana del siglo XVIII a la actualidad (Ilustración, Neoclasicismo, Realismo, violencia y contemporánea)",
+      "La propaganda como transmisora de ideas y distorsión de la información en medios masivos"
+    ],
+    "desempenos": [
+      "Escribe párrafos con base en su estructura y construye artículos de divulgación.",
+      "Reconoce elementos históricos y literarios en obras narrativas colombianas desde el siglo XVIII hasta la actualidad.",
+      "Analiza y adopta posiciones críticas frente a la propaganda y la información de los medios masivos."
+    ]
+  },
+  {
+    "id": "MALLA-8-P3",
+    "grado": "8°",
+    "periodo": 3,
+    "topico_generativo": "La música. Otra forma de conocer la historia",
+    "ambitos_conceptuales": [
+      "El texto informativo: estructura, elementos y escritura de la noticia",
+      "Gramática textual: el párrafo periodístico",
+      "Componentes de la lengua: oraciones compuestas subordinadas, eufemismos y temas tabú",
+      "Poesía colombiana de sus orígenes a la actualidad (indígena, Conquista, Colonia, s. XIX, s. XX y contemporánea)",
+      "La música como patrimonio cultural, elementos de la música y el videoclip"
+    ],
+    "desempenos": [
+      "Construye el sentido global de un texto informativo a partir de la identificación del hecho generador de la noticia.",
+      "Aplica en sus producciones textuales las reglas de la subordinación oracional.",
+      "Reconoce las características de la poesía colombiana en cada momento de su desarrollo en el tiempo.",
+      "Define e identifica los elementos de la música y la reconoce como patrimonio cultural."
+    ]
+  },
+  {
+    "id": "MALLA-8-P4",
+    "grado": "8°",
+    "periodo": 4,
+    "topico_generativo": "El afiche. Una forma de expresión popular",
+    "ambitos_conceptuales": [
+      "El texto argumentativo: estructura, artículo de opinión y argumentación mediante ejemplos",
+      "Gramática textual y componentes de la lengua: verbos irregulares, denotación y connotación",
+      "El teatro y el ensayo en Colombia (Colonia, siglo XIX y siglo XX hasta la actualidad)",
+      "El afiche como texto verbal y visual y efectos de la contaminación visual"
+    ],
+    "desempenos": [
+      "Construye el sentido y el significado de un texto argumentativo y escribe artículos de opinión.",
+      "Reconoce, diferencia y conjuga adecuadamente los verbos regulares e irregulares.",
+      "Identifica las características del teatro y el ensayo colombiano.",
+      "Reconoce la función del lenguaje verbal y visual en el afiche y analiza los efectos de la contaminación visual."
+    ]
+  },
+  {
+    "id": "MALLA-9-P1",
+    "grado": "9°",
+    "periodo": 1,
+    "topico_generativo": "Conozco la historia hispanoamericana, tomo conciencia de mis actos",
+    "ambitos_conceptuales": [
+      "El texto informativo: la noticia en prensa impresa y digital",
+      "Gramática textual: párrafo de definición y párrafo de enumeración",
+      "Componentes de la lengua: etimología de las palabras; números cardinales, ordinales y partitivos",
+      "Narrativa hispanoamericana de los orígenes a la Colonia (maya, náhuatl, quechua, cartas, diarios y crónicas)",
+      "La prensa, información visual y veracidad de la información"
+    ],
+    "desempenos": [
+      "Identifica la estructura y características textuales de la noticia y escribe noticias.",
+      "Reconoce la etimología de las palabras para comprender sus significados.",
+      "Reconoce las características de la literatura hispanoamericana indígena y colonial.",
+      "Tiene en cuenta elementos de juicio para analizar la imparcialidad y veracidad de la información en la prensa."
+    ]
+  },
+  {
+    "id": "MALLA-9-P2",
+    "grado": "9°",
+    "periodo": 2,
+    "topico_generativo": "Juego con la información interactiva, pero la tengo clara",
+    "ambitos_conceptuales": [
+      "El texto expositivo: exposición por analogías, clasificación, fuentes de autoridad y artículo de interés general",
+      "Gramática textual: párrafos de estructura tesis-demostración",
+      "Narrativa hispanoamericana del siglo XVIII a la actualidad (Ilustración, Romanticismo, Realismo, Boom y contemporánea)",
+      "La internet: características, servicios, navegación y manejo crítico de información interactiva"
+    ],
+    "desempenos": [
+      "Construye el sentido de un artículo de interés general a partir de analogías, clasificaciones o fuentes de autoridad.",
+      "Reconoce la estructura tesis-demostración de un párrafo.",
+      "Reconoce elementos históricos y literarios en obras narrativas hispanoamericanas hasta la actualidad.",
+      "Analiza las implicaciones del uso de internet y asume posiciones críticas frente a la información que recibe."
+    ]
+  },
+  {
+    "id": "MALLA-9-P3",
+    "grado": "9°",
+    "periodo": 3,
+    "topico_generativo": "Conozco la importancia del buen escribir",
+    "ambitos_conceptuales": [
+      "El texto informativo: reportaje de situación, de acción y de personaje",
+      "Gramática textual: el párrafo dialéctico",
+      "Poesía hispanoamericana de sus orígenes a la actualidad (indígena, Conquista, Colonia, s. XVIII a la actualidad)",
+      "Los noticieros de televisión: características, secciones, competencia semiótica e ideología de los medios"
+    ],
+    "desempenos": [
+      "Reconoce y escribe reportajes de situación, acción y personaje siguiendo planeación, revisión y socialización.",
+      "Escribe párrafos dialécticos a partir del conocimiento de sus características.",
+      "Explica las características históricas y literarias de la poesía hispanoamericana.",
+      "Analiza la información e ideología presentada por los noticieros de televisión y formula juicios de valor."
+    ]
+  },
+  {
+    "id": "MALLA-9-P4",
+    "grado": "9°",
+    "periodo": 4,
+    "topico_generativo": "Propongo un mundo mejor a partir del teatro",
+    "ambitos_conceptuales": [
+      "El texto argumentativo: crítica literaria, cinematográfica y sobre eventos culturales",
+      "Gramática textual: párrafo de análisis de causas",
+      "Componentes de la lengua: abreviaturas, siglas y símbolos",
+      "Teatro y ensayo hispanoamericano (indígena, colonial, moderno y contemporáneo)",
+      "La radio: características, géneros de emisoras, lenguaje radial y libertad de expresión"
+    ],
+    "desempenos": [
+      "Identifica los elementos básicos de un texto de crítica y escribe críticas argumentadas.",
+      "Escribe párrafos por procedimiento de causas.",
+      "Comprende las características del teatro y ensayo hispanoamericano desde su origen hasta hoy.",
+      "Analiza y adopta posiciones críticas frente a la información emitida por la radio."
+    ]
+  }, 
+  {
+    "id": "MALLA-10-P1",
+    "grado": "10°",
+    "periodo": 1,
+    "topico_generativo": "Comprendo el valor del lenguaje en los procesos de construcción del conocimiento.",
+    "ambitos_conceptuales": [
+      "Textos informativos, hacia una comunicación efectiva y comunicación oral y escrita",
+      "Lenguaje, lengua y la exposición oral",
+      "Presentación de trabajos escritos (Normas ICONTEC) y ortografía",
+      "Párrafo dialéctico y etimología de las palabras"
+    ],
+    "desempenos": [
+      "Reconoce las características del texto informativo e interpreta reportajes de situación, acción y personaje.",
+      "Identifica la exposición por analogías, clasificación y fuentes de autoridad, y escribe artículos de interés general.",
+      "Reconoce la etimología de las palabras para comprender sus significados y establece concordancia gramatical.",
+      "Presenta trabajos escritos aplicando Normas ICONTEC y analiza la imparcialidad de la información."
+    ]
+  },
+  {
+    "id": "MALLA-10-P2",
+    "grado": "10°",
+    "periodo": 2,
+    "topico_generativo": "Siempre que me comunico tengo una intención.",
+    "ambitos_conceptuales": [
+      "Textos narrativos y el ensayo",
+      "Literatura: La Edad Media española y estudio de obra representativa (Cantar del Mío Cid)",
+      "Componentes de la comunicación (fonético, morfosintáctico, semántico y pragmático) y ortografía"
+    ],
+    "desempenos": [
+      "Reconoce las características de los textos narrativos y produce textos orales con cohesión y coherencia.",
+      "Interpreta obras literarias de la Edad Media española teniendo en cuenta época, contexto histórico y representantes.",
+      "Analiza y reconoce la importancia de entender los mensajes de los símbolos y señales.",
+      "Identifica los componentes fonético, morfosintáctico, semántico y pragmático de la comunicación."
+    ]
+  },
+  {
+    "id": "MALLA-10-P3",
+    "grado": "10°",
+    "periodo": 3,
+    "topico_generativo": "La opinión de los demás es importante.",
+    "ambitos_conceptuales": [
+      "Textos instructivos",
+      "Técnicas de discusión grupal: mesa redonda, debate, foro y panel",
+      "Literatura: El Renacimiento y el Barroco español (contexto histórico, representantes y obras representativas)"
+    ],
+    "desempenos": [
+      "Reconoce las características del texto instructivo y los interpreta teniendo en cuenta interlocutor y contexto.",
+      "Diferencia y participa activamente en técnicas de discusión grupal (mesa redonda, debate, foro y panel).",
+      "Identifica las características, hechos históricos, representantes y obras del Renacimiento y el Barroco español."
+    ]
+  },
+  {
+    "id": "MALLA-10-P4",
+    "grado": "10°",
+    "periodo": 4,
+    "topico_generativo": "Organizo mi proceso de pensamiento. Los medios de comunicación y la veracidad en la información.",
+    "ambitos_conceptuales": [
+      "Texto argumentativo, artículo de opinión, ensayo y crítica",
+      "Organizadores gráficos: mapa conceptual, mentefacto y flujograma",
+      "Literatura española: Romanticismo, Realismo, Generación del 98 y Literatura Contemporánea",
+      "Los medios de comunicación en Colombia, la radio, influencia social y veracidad/imparcialidad de la información"
+    ],
+    "desempenos": [
+      "Identifica la estructura argumentativa, escribe artículos de opinión, ensayos y párrafos por procedimiento de causas.",
+      "Organiza su pensamiento mediante mapas conceptuales, mentefactos y flujogramas.",
+      "Reconoce las características, autores y obras del Romanticismo, Realismo, Generación del 98 y Literatura Contemporánea en España.",
+      "Analiza y adopta posiciones críticas frente a la imparcialidad y la información emitida por los medios y la radio."
+    ]
+  },
+  {
+    "id": "MALLA-11-P1",
+    "grado": "11°",
+    "periodo": 1,
+    "topico_generativo": "Soy vulnerable a la información transmitida por los medios masivos de comunicación.",
+    "ambitos_conceptuales": [
+      "El coloquio, debate y mesa redonda",
+      "Medios de comunicación masivos, globalización, anuncios comerciales y sociedad de la información",
+      "Ortografía, etimología, locuciones y prefijos/sufijos griegos y latinos",
+      "Clasicismo griego y latino; origen y elementos del teatro griego y romano; producción textual (coherencia, cohesión, proyecto de investigación)"
+    ],
+    "desempenos": [
+      "Argumenta su punto de vista basándose en autores que han abordado la temática a desarrollar.",
+      "Usa de manera cotidiana elementos de la lingüística y emplea normas ortográficas en sus escritos.",
+      "Reconoce características históricas y elementos del teatro griego y romano.",
+      "Analiza películas contextualizando adecuadamente el tema y el momento histórico al que corresponden."
+    ]
+  },
+  {
+    "id": "MALLA-11-P2",
+    "grado": "11°",
+    "periodo": 2,
+    "topico_generativo": "Tengo conciencia histórica, reconozco la historia de la literatura universal.",
+    "ambitos_conceptuales": [
+      "El seminario: importancia y desarrollo",
+      "Las abreviaturas, las siglas y normas ortográficas",
+      "Literatura Universal desde la Antigüedad hasta el siglo V (Oriente Medio, Extremo Oriente y Europa clásica)"
+    ],
+    "desempenos": [
+      "Reconoce la importancia de la argumentación dentro de un seminario.",
+      "Establece relaciones entre el uso de la lengua y los procesos de pensamiento.",
+      "Describe los rasgos fundamentales del contexto social y cultural de la Literatura Universal desde la Antigüedad hasta el siglo V.",
+      "Reconoce autores y obras importantes de la Antigüedad y utiliza adecuadamente los signos de puntuación."
+    ]
+  },
+  {
+    "id": "MALLA-11-P3",
+    "grado": "11°",
+    "periodo": 3,
+    "topico_generativo": "El cine, otra forma de conocer la historia.",
+    "ambitos_conceptuales": [
+      "El discurso (oral y escrito) y conciencia lingüística, creencias y actitudes",
+      "Literatura medieval (siglos V al XV): Europa, Oriente Medio, Asia y América",
+      "Lenguaje cinematográfico: elementos y características del cine",
+      "La caricatura: historia y forma de expresión crítica"
+    ],
+    "desempenos": [
+      "Asume una postura crítica frente a los textos que produce e identifica los niveles y significación del uso de la lengua.",
+      "Describe los rasgos sociales y culturales y reconoce autores y obras de la Literatura Universal del Medioevo (siglos V a XV).",
+      "Analiza de manera crítica obras cinematográficas contextualizándolas adecuadamente.",
+      "Distingue los principales momentos en la historia de la caricatura y reconoce su importancia en la crítica social."
+    ]
+  },
+  {
+    "id": "MALLA-11-P4",
+    "grado": "11°",
+    "periodo": 4,
+    "topico_generativo": "Mil formas de expresión. La pintura.",
+    "ambitos_conceptuales": [
+      "El monólogo y su importancia en la historia de la literatura",
+      "Cultura urbana y costumbres",
+      "Literatura de la Edad Moderna europea (siglos XV a XVIII: Renacimiento, Barroco, Ilustración, Neoclasicismo) y Contemporánea (siglos XIX y XX)",
+      "El mensaje publicitario (sociedad consumista) y la pintura (historia y semiótica)"
+    ],
+    "desempenos": [
+      "Crea un monólogo que responde a necesidades comunicativas específicas y reconoce la diversidad a partir de las culturas urbanas.",
+      "Describe el contexto social y cultural y reconoce autores y obras de la Literatura Universal de los siglos XV al XX.",
+      "Interpreta los mensajes publicitarios de manera crítica asumiendo una postura propia.",
+      "Distingue los principales momentos de la historia de la pintura y su semiótica."
+    ]
+  }
+]
