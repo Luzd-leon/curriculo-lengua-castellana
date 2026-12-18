@@ -16,12 +16,17 @@
       --accent-hover: #1d4ed8;
       --accent-alt: #7c3aed;
       --accent-alt-hover: #6d28d9;
+      --success: #16a34a;
+      --success-hover: #15803d;
       --badge-grado-bg: #dbeafe;
       --badge-grado-text: #1e40af;
       --badge-factor-bg: #e5e7eb;
       --badge-factor-text: #374151;
       --panel-bg: #eff6ff;
       --panel-border: #93c5fd;
+      --td-docente: #f0f7ff;
+      --td-estudiante: #f0fdf4;
+      --td-material: #fef3c7;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
@@ -36,24 +41,32 @@
       --accent-hover: #2563eb;
       --accent-alt: #8b5cf6;
       --accent-alt-hover: #7c3aed;
+      --success: #22c55e;
+      --success-hover: #16a34a;
       --badge-grado-bg: #1e3a8a;
       --badge-grado-text: #bfdbfe;
       --badge-factor-bg: #374151;
       --badge-factor-text: #e5e7eb;
       --panel-bg: #1e293b;
       --panel-border: #3b82f6;
+      --td-docente: #172554;
+      --td-estudiante: #14532d;
+      --td-material: #451a03;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
 
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
       padding: 24px;
+      line-height: 1.55;
       transition: background 0.2s, color 0.2s;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     .header {
       display: flex;
       justify-content: space-between;
@@ -97,6 +110,10 @@
       color: #fff;
       border-color: var(--accent);
     }
+    .tab-btn.tab-proyecto.active {
+      background: var(--accent-alt);
+      border-color: var(--accent-alt);
+    }
 
     .filtros {
       display: flex;
@@ -107,6 +124,7 @@
       padding: 16px;
       border-radius: 8px;
       box-shadow: var(--shadow);
+      align-items: center;
     }
     select, input {
       padding: 8px 12px;
@@ -128,6 +146,28 @@
       font-weight: 600;
     }
     .btn-generar:hover { background: var(--accent-alt-hover); }
+    .btn-copiar {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .btn-copiar:hover { background: var(--accent-hover); }
+    .btn-exito {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-exito:hover { background: var(--success-hover); }
 
     .panel-propositos {
       display: none;
@@ -174,22 +214,132 @@
     .subtitulo-lista { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin: 10px 0 6px; }
     ul { margin: 0 0 12px; padding-left: 20px; color: var(--text-muted); }
     li { margin-bottom: 4px; }
-    .btn-copiar {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .btn-copiar:hover { background: var(--accent-hover); }
     .contador { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    /* ===== ESTILOS GENERADOR DE PROYECTOS ===== */
+    .proyecto-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .portada-proyecto {
+      background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .portada-proyecto .etiqueta {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .portada-proyecto h2 { margin: 0 0 6px; font-size: 1.8rem; color: #fff; }
+    .portada-proyecto p { margin: 0; opacity: 0.92; font-size: 1rem; }
+
+    .prompt-box {
+      background: var(--panel-bg);
+      border-left: 5px solid var(--accent-alt);
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .mini-box h4 { margin: 0 0 6px; color: var(--heading); font-size: 0.95rem; }
+    .mini-box p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    table.tabla-proyecto {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 880px;
+      background: var(--surface);
+    }
+    table.tabla-proyecto th {
+      background: var(--bg);
+      color: var(--heading);
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    table.tabla-proyecto td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-semana { font-weight: 700; text-align: center; background: var(--bg); white-space: nowrap; }
+    .col-docente { background: var(--td-docente); }
+    .col-estudiante { background: var(--td-estudiante); }
+    .col-material { background: var(--td-material); font-size: 0.8rem; }
+    .col-sello { text-align: center; font-size: 1.15rem; width: 48px; }
+    .col-firma { text-align: center; color: var(--text-muted); width: 70px; font-size: 0.75rem; }
+    .tag-tiempo {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+    .integrador-box {
+      background: var(--td-estudiante);
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .integrador-box h3 { margin: 0 0 8px; color: var(--heading); }
+
     footer {
       text-align: center;
       margin-top: 32px;
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; padding: 0; }
+      .header, .tabs, .filtros, .proyecto-acciones, .panel-propositos, .contador, .btn-copiar { display: none !important; }
+      .container { max-width: 100%; }
+      .card, .portada-proyecto, .integrador-box { box-shadow: none; break-inside: avoid; }
+      table.tabla-proyecto { min-width: 100%; font-size: 0.75rem; }
+      .col-docente { background: #f0f7ff !important; }
+      .col-estudiante { background: #f0fdf4 !important; }
+      .col-material { background: #fef3c7 !important; }
     }
   </style>
 </head>
@@ -204,9 +354,10 @@
       <button id="tabEstandares" class="tab-btn active">Estándares Básicos</button>
       <button id="tabDba" class="tab-btn">DBA (Derechos Básicos)</button>
       <button id="tabMallas" class="tab-btn">Malla Curricular</button>
+      <button id="tabProyecto" class="tab-btn tab-proyecto">🚀 Generar Proyecto</button>
     </div>
 
-    <div class="filtros">
+    <div id="barraFiltros" class="filtros">
       <select id="filtroGrado"></select>
       <select id="filtroFactor">
         <option value="">Todos los factores</option>
@@ -227,6 +378,22 @@
       <button id="btnGenerar" class="btn-generar">🎲 Generar 2 propósitos</button>
     </div>
 
+    <div id="barraProyecto" class="filtros" style="display: none;">
+      <label for="proyGrado"><strong>Curso:</strong></label>
+      <select id="proyGrado"></select>
+
+      <label for="proyPeriodo"><strong>Periodo:</strong></label>
+      <select id="proyPeriodo">
+        <option value="1">Periodo 1</option>
+        <option value="2">Periodo 2</option>
+        <option value="3">Periodo 3</option>
+        <option value="4">Periodo 4</option>
+      </select>
+
+      <button id="btnCrearProyecto" class="btn-generar">🚀 Generar proyecto (8 semanas)</button>
+      <button id="btnVariarRol" class="btn-copiar">🎲 Variar rol / enfoque</button>
+    </div>
+
     <div id="panelPropositos" class="panel-propositos">
       <div class="panel-header">
         <h2 id="tituloPropositos">Propósitos sugeridos para el periodo académico</h2>
@@ -242,20 +409,80 @@
     <div id="contador" class="contador"></div>
     <div id="resultados">Cargando datos curriculares...</div>
 
-    <footer>Repositorio Curricular · Lengua Castellana</footer>
+    <footer>Repositorio Curricular · Lengua Castellana · Creado por LuzD-León</footer>
   </div>
 
   <script>
     let estandares = [];
     let dbas = [];
     let mallas = [];
-    let vistaActual = 'estandares'; // 'estandares' | 'dba' | 'mallas'
+    let vistaActual = 'estandares';
     let propositosActuales = [];
+    let indiceRolExtra = 0;
+    let proyectoActual = null;
 
     const gradosEstandares = ['1°-3°', '4°-5°', '6°-7°', '8°-9°', '10°-11°'];
     const gradosIndividuales = ['1°', '2°', '3°', '4°', '5°', '6°', '7°', '8°', '9°', '10°', '11°'];
 
-    // Tema claro / oscuro
+    const arquetiposABP = [
+      {
+        clave: ['teatro', 'dramátic', 'pantomima', 'monólogo', 'escena'],
+        icono: '🎭',
+        tituloBase: 'El Escenario de las Ideas',
+        rol: 'dramaturgo y director de teatro',
+        producto: 'Obra teatral breve + Portafolio de dirección',
+        sustentacion: 'Representación teatral breve y defensa oral del mensaje'
+      },
+      {
+        clave: ['radio', 'emisora', 'auditiv', 'sonor', 'podcast'],
+        icono: '📻',
+        tituloBase: 'Voces que Transforman',
+        rol: 'director de una emisora escolar',
+        producto: 'Guion y emisión radial + Portafolio crítico',
+        sustentacion: 'Emisión radial en vivo o grabada ante el grupo'
+      },
+      {
+        clave: ['noticia', 'reportaje', 'prensa', 'noticiero', 'periodístic', 'entrevista'],
+        icono: '📰',
+        tituloBase: 'Agencia de Periodismo Escolar',
+        rol: 'periodista de investigación',
+        producto: 'Revista o boletín informativo escolar',
+        sustentacion: 'Presentación de la revista y rueda de prensa en el aula'
+      },
+      {
+        clave: ['afiche', 'anuncio', 'publicit', 'propaganda', 'caricatura', 'visual', 'pintura', 'cine', 'videoclip'],
+        icono: '🖼️',
+        tituloBase: 'Voces en la Imagen',
+        rol: 'director creativo de una campaña cultural',
+        producto: 'Campaña visual (afiche/pieza gráfica) + Dossier de análisis',
+        sustentacion: 'Galería y sustentación de la campaña creativa'
+      },
+      {
+        clave: ['música', 'líric', 'poesía', 'poema', 'cancion', 'copla', 'declam'],
+        icono: '🎵',
+        tituloBase: 'Melodías y Versos de Nuestra Cultura',
+        rol: 'curador literario y productor cultural',
+        producto: 'Antología poética o Diario Cultural ilustrado',
+        sustentacion: 'Recital / muestra cultural con lectura expresiva'
+      },
+      {
+        clave: ['argumentat', 'ensayo', 'debate', 'coloquio', 'seminario', 'foro', 'crítica'],
+        icono: '⚖️',
+        tituloBase: 'Laboratorio de Argumentos',
+        rol: 'ensayista y panelista crítico',
+        producto: 'Dossier argumentativo (ensayo / artículo de opinión)',
+        sustentacion: 'Foro o mesa redonda con defensa argumentada'
+      },
+      {
+        clave: ['narrat', 'cuento', 'fábula', 'mito', 'leyenda', 'novela', 'crónica', 'historieta'],
+        icono: '📖',
+        tituloBase: 'Tejiendo Historias',
+        rol: 'escritor y editor de una colección literaria',
+        producto: 'Libro artesanal o antología narrativa ilustrada',
+        sustentacion: 'Lanzamiento literario y lectura en voz alta'
+      }
+    ];
+
     const btnTema = document.getElementById('btnTema');
     function aplicarTema(oscuro) {
       document.body.classList.toggle('dark', oscuro);
@@ -267,6 +494,15 @@
       aplicarTema(!document.body.classList.contains('dark'));
     });
 
+    function mapearGrupoGrados(grado) {
+      const n = parseInt(grado, 10);
+      if (n <= 3) return '1°-3°';
+      if (n <= 5) return '4°-5°';
+      if (n <= 7) return '6°-7°';
+      if (n <= 9) return '8°-9°';
+      return '10°-11°';
+    }
+
     async function cargarDatos() {
       try {
         const [resEst, resDba, resMallas] = await Promise.all([
@@ -277,6 +513,11 @@
         estandares = await resEst.json();
         dbas = await resDba.json();
         mallas = await resMallas.json();
+
+        document.getElementById('proyGrado').innerHTML = gradosIndividuales
+          .map(g => `<option value="${g}" ${g === '7°' ? 'selected' : ''}>Grado ${g}</option>`)
+          .join('');
+
         configurarFiltros();
         mostrarResultados();
       } catch (err) {
@@ -286,6 +527,20 @@
     }
 
     function configurarFiltros() {
+      const barraFiltros = document.getElementById('barraFiltros');
+      const barraProyecto = document.getElementById('barraProyecto');
+
+      if (vistaActual === 'proyecto') {
+        barraFiltros.style.display = 'none';
+        barraProyecto.style.display = 'flex';
+        document.getElementById('panelPropositos').classList.remove('visible');
+        document.getElementById('contador').textContent = '';
+        return;
+      }
+
+      barraFiltros.style.display = 'flex';
+      barraProyecto.style.display = 'none';
+
       const selectGrado = document.getElementById('filtroGrado');
       const selectFactor = document.getElementById('filtroFactor');
       const selectPeriodo = document.getElementById('filtroPeriodo');
@@ -305,9 +560,15 @@
       document.getElementById('tabEstandares').classList.toggle('active', vistaActual === 'estandares');
       document.getElementById('tabDba').classList.toggle('active', vistaActual === 'dba');
       document.getElementById('tabMallas').classList.toggle('active', vistaActual === 'mallas');
+      document.getElementById('tabProyecto').classList.toggle('active', vistaActual === 'proyecto');
       document.getElementById('buscador').value = '';
       configurarFiltros();
-      mostrarResultados();
+
+      if (vistaActual === 'proyecto') {
+        generarProyectoAutomatico(false);
+      } else {
+        mostrarResultados();
+      }
     }
 
     function mostrarResultados() {
@@ -377,7 +638,7 @@
         `).join('');
         window._filtrados = filtrados;
 
-      } else {
+      } else if (vistaActual === 'mallas') {
         const filtrados = mallas.filter(m => {
           const okGrado = !grado || m.grado === grado;
           const okPeriodo = !periodo || String(m.periodo) === periodo;
@@ -405,11 +666,375 @@
             <ul>${m.ambitos_conceptuales.map(a => `<li>${a}</li>`).join('')}</ul>
             <div class="subtitulo-lista">Desempeños de comprensión:</div>
             <ul>${m.desempenos.map(d => `<li>${d}</li>`).join('')}</ul>
-            <button class="btn-copiar" onclick="copiarItem(${i})">Copiar periodo</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-copiar" onclick="copiarItem(${i})">Copiar periodo</button>
+              <button class="btn-generar" onclick="abrirProyectoDesdeMalla('${m.grado}', ${m.periodo})">🚀 Generar proyecto de este periodo</button>
+            </div>
           </div>
         `).join('');
         window._filtrados = filtrados;
       }
+    }
+
+    function abrirProyectoDesdeMalla(grado, periodo) {
+      document.getElementById('proyGrado').value = grado;
+      document.getElementById('proyPeriodo').value = String(periodo);
+      cambiarVista('proyecto');
+    }
+
+    function seleccionarAlineados(lista, textoReferencia, campoTexto, cantidad) {
+      const palabras = textoReferencia
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .split(/[^a-z0-9]+/)
+        .filter(p => p.length > 4);
+
+      const puntuados = lista.map(item => {
+        const base = (item[campoTexto] + ' ' + (item.subprocesos || item.evidencias || []).join(' '))
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        let puntos = 0;
+        palabras.forEach(p => { if (base.includes(p)) puntos++; });
+        return { item, puntos, azar: Math.random() };
+      });
+
+      puntuados.sort((a, b) => (b.puntos - a.puntos) || (b.azar - a.azar));
+      return puntuados.slice(0, cantidad).map(x => x.item);
+    }
+
+    function detectarArquetipo(malla, variar) {
+      const texto = (malla.topico_generativo + ' ' + malla.ambitos_conceptuales.join(' ')).toLowerCase();
+      if (variar) {
+        indiceRolExtra = (indiceRolExtra + 1) % arquetiposABP.length;
+        return arquetiposABP[indiceRolExtra];
+      }
+      const encontrado = arquetiposABP.findIndex(arq =>
+        arq.clave.some(c => texto.includes(c))
+      );
+      indiceRolExtra = encontrado >= 0 ? encontrado : 6;
+      return arquetiposABP[indiceRolExtra];
+    }
+
+    function construirPlan8Semanas(malla, arq) {
+      const ambitos = malla.ambitos_conceptuales;
+      const desempenos = malla.desempenos;
+      const semanas = [];
+
+      semanas.push({
+        semana: 1,
+        clases: [
+          {
+            clase: 'Clase 1',
+            docente: `<strong>Lanzamiento del proyecto.</strong> Presenta el reto "${arq.tituloBase}", el rol de ${arq.rol} y el tópico generativo: "${malla.topico_generativo}". Explica la bitácora y el sistema de sellos/firmas.`,
+            estudiante: [
+              'Escucha la presentación del proyecto y el producto integrador.',
+              'Dibuja un mapa mental de saberes previos sobre los temas del periodo.',
+              'Redacta 3 preguntas guía que resolverás durante las 8 semanas.'
+            ],
+            tiempo: '35 min',
+            entrega: 'Mapa mental en cuaderno',
+            material: ['Guía #1: Presentación del proyecto y reto', 'Formato de bitácora y control de sellos']
+          },
+          {
+            clase: 'Clase 2',
+            docente: `<strong>Plan de trabajo y diagnóstico.</strong> Explica la ruta de 8 semanas, los criterios de evaluación y las partes del producto: ${arq.producto}.`,
+            estudiante: [
+              'Copia o pega el cronograma de 8 semanas en el cuaderno.',
+              'Elige la temática o enfoque personal para tu proyecto.',
+              'Registra en la bitácora tu meta personal para el periodo.'
+            ],
+            tiempo: '40 min',
+            entrega: 'Cronograma y elección de tema',
+            material: ['Guía #2: Cronograma de 8 semanas', 'Lista de temáticas sugeridas']
+          }
+        ]
+      });
+
+      for (let s = 2; s <= 6; s++) {
+        const idx = s - 2;
+        const ambito = ambitos[idx % ambitos.length];
+        const desempeno = desempenos[idx % desempenos.length];
+        const guiaA = (s - 1) * 2 + 1;
+        const guiaB = guiaA + 1;
+
+        semanas.push({
+          semana: s,
+          clases: [
+            {
+              clase: 'Clase 1',
+              docente: `<strong>Exploración conceptual:</strong> ${ambito}. Modela ejemplos concretos y explica las pautas para trabajar este eje.`,
+              estudiante: [
+                'Toma apuntes en un esquema (mapa conceptual o cuadro) sobre el tema explicado.',
+                'Analiza el texto o ejemplo modelo entregado en la guía.',
+                `Elabora el primer borrador del producto parcial #${idx + 1} aplicando lo aprendido.`
+              ],
+              tiempo: '40 min',
+              entrega: `Borrador producto #${idx + 1}`,
+              material: [`Guía #${guiaA}: Conceptualización y texto modelo`, 'Esquema guía para el borrador']
+            },
+            {
+              clase: 'Clase 2',
+              docente: `<strong>Taller práctico y corrección:</strong> Retroalimenta borradores con enfoque en el desempeño: "${desempeno}". Revisa ortografía, cohesión y presentación.`,
+              estudiante: [
+                'Revisa tu borrador usando la lista de cotejo y los aportes de tus compañeros.',
+                'Corrige aspectos gramaticales, ortográficos y de sentido.',
+                `Redacta la versión final del producto parcial #${idx + 1} y archívalo en el portafolio.`
+              ],
+              tiempo: '40 min',
+              entrega: `Versión final producto #${idx + 1}`,
+              material: [`Guía #${guiaB}: Taller de aplicación y corrección`, 'Lista de verificación rápida']
+            }
+          ]
+        });
+      }
+
+      semanas.push({
+        semana: 7,
+        clases: [
+          {
+            clase: 'Clase 1',
+            docente: `<strong>Ensamble del producto integrador.</strong> Orienta la articulación de los 5 productos parciales dentro de "${arq.producto}".`,
+            estudiante: [
+              'Reúne los productos corregidos de las semanas 2 a 6.',
+              'Diseña portada, índice y presentación visual del portafolio.',
+              'Integra recursos gráficos o de apoyo que enriquezcan el sentido.'
+            ],
+            tiempo: '40 min',
+            entrega: 'Borrador ensamblado',
+            material: ['Guía #13: Estructura del portafolio integrador', 'Ejemplos de diagramación y portada']
+          },
+          {
+            clase: 'Clase 2',
+            docente: '<strong>Revisión final y estilo.</strong> Verifica el cumplimiento de todos los criterios de calidad, ortografía y propósito comunicativo.',
+            estudiante: [
+              'Aplica la lista de chequeo final a todo tu portafolio.',
+              'Realiza ajustes de ortografía, puntuación y limpieza.',
+              'Redacta una reflexión breve sobre lo aprendido en el periodo.'
+            ],
+            tiempo: '35 min',
+            entrega: 'Portafolio terminado',
+            material: ['Guía #14: Lista de verificación final', 'Formato de reflexión del proceso']
+          }
+        ]
+      });
+
+      semanas.push({
+        semana: 8,
+        clases: [
+          {
+            clase: 'Clase 1',
+            docente: '<strong>Preparación de la sustentación.</strong> Explica pautas de expresión oral (volumen, tono, postura, tiempo) y uso del apoyo visual.',
+            estudiante: [
+              'Elabora el guion breve de presentación (3 a 5 minutos).',
+              'Prepara tu apoyo visual o recurso escénico/sonoro.',
+              'Ensaya en parejas y recibe retroalimentación (coevaluación).'
+            ],
+            tiempo: '35 min',
+            entrega: 'Guion de sustentación',
+            material: ['Guía #15: Rúbrica de sustentación oral', 'Pautas de expresión oral y corporal']
+          },
+          {
+            clase: 'Clase 2',
+            docente: `<strong>Sustentación final y cierre.</strong> Modera las presentaciones (${arq.sustentacion}) y realiza retroalimentación formativa.`,
+            estudiante: [
+              `Realiza tu presentación: ${arq.sustentacion}.`,
+              'Escucha respetuosamente a tus compañeros y formula preguntas constructivas.',
+              'Entrega el portafolio final y diligencia la autoevaluación.'
+            ],
+            tiempo: '45 min',
+            entrega: 'Sustentación + Portafolio ⭐',
+            material: ['Guía #16: Formato de autoevaluación y coevaluación', 'Rúbrica final del docente'],
+            esFinal: true
+          }
+        ]
+      });
+
+      return semanas;
+    }
+
+    function generarProyectoAutomatico(variar = false) {
+      const grado = document.getElementById('proyGrado').value;
+      const periodo = parseInt(document.getElementById('proyPeriodo').value, 10);
+      const contenedor = document.getElementById('resultados');
+
+      const malla = mallas.find(m => m.grado === grado && m.periodo === periodo);
+      if (!malla) {
+        contenedor.innerHTML = '<p>No se encontró información de malla para ese grado y periodo.</p>';
+        return;
+      }
+
+      const grupo = mapearGrupoGrados(grado);
+      const textoMalla = malla.topico_generativo + ' ' + malla.ambitos_conceptuales.join(' ') + ' ' + malla.desempenos.join(' ');
+
+      const estGrado = estandares.filter(e => e.grupo_grados === grupo);
+      const dbaGrado = dbas.filter(d => d.grado === grado);
+
+      const estSeleccionados = seleccionarAlineados(estGrado, textoMalla, 'enunciado', 2);
+      const dbaSeleccionados = seleccionarAlineados(dbaGrado, textoMalla, 'enunciado', 2);
+      const arq = detectarArquetipo(malla, variar);
+      const semanas = construirPlan8Semanas(malla, arq);
+
+      const promptTexto = `Imagina que eres ${arq.rol}. Tu misión durante estas 8 semanas será responder al reto: "${malla.topico_generativo}". Para lograrlo, explorarás temas como ${malla.ambitos_conceptuales.slice(0, 3).join('; ')} y construirás paso a paso tu producto integrador: ${arq.producto}, que presentarás al final en una muestra frente a tus compañeros.`;
+
+      proyectoActual = { grado, periodo, grupo, malla, estSeleccionados, dbaSeleccionados, arq, semanas, promptTexto };
+
+      const filasHTML = semanas.map(s =>
+        s.clases.map((c, idx) => `
+          <tr>
+            ${idx === 0 ? `<td class="col-semana" rowspan="2">Semana ${s.semana}</td>` : ''}
+            <td><strong>${c.clase}</strong></td>
+            <td class="col-docente">${c.docente}</td>
+            <td class="col-estudiante">
+              <ol style="margin:0; padding-left:18px;">
+                ${c.estudiante.map(paso => `<li>${paso}</li>`).join('')}
+              </ol>
+              <span class="tag-tiempo">⏱️ ${c.tiempo} · 📌 ${c.entrega}</span>
+            </td>
+            <td class="col-material">
+              ${c.material.map(r => `<div>📄 ${r}</div>`).join('')}
+            </td>
+            <td class="col-sello">${c.esFinal ? '⭐' : '⬜'}</td>
+            <td class="col-firma">_______</td>
+          </tr>
+        `).join('')
+      ).join('');
+
+      contenedor.innerHTML = `
+        <div class="proyecto-acciones">
+          <button class="btn-exito" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+          <button class="btn-copiar" onclick="descargarProyectoHTML()">⬇️ Descargar HTML (para planeaciones/)</button>
+          <button class="btn-tema" onclick="copiarProyectoTexto()">📋 Copiar resumen</button>
+        </div>
+
+        <div class="portada-proyecto">
+          <span class="etiqueta">Grado ${grado} · Periodo ${periodo} · 8 Semanas (16 clases)</span>
+          <h2>${arq.icono} ${arq.tituloBase}</h2>
+          <p><strong>Tópico generativo:</strong> ${malla.topico_generativo}</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🎬 Prompt de Lanzamiento (Semana 1)</h3>
+          <div class="prompt-box">“${promptTexto}”</div>
+
+          <h3 style="margin:16px 0 8px;">🎯 Alineación Curricular Automática</h3>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>📘 Estándares Básicos (${grupo})</h4>
+              <ul>
+                ${estSeleccionados.map(e => `<li><strong>${e.factor}:</strong> ${e.enunciado}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>📗 DBA Asociados (Grado ${grado})</h4>
+              <ul>
+                ${dbaSeleccionados.map(d => `<li><strong>DBA #${d.numero}:</strong> ${d.enunciado}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>📌 Ámbitos Conceptuales (Malla)</h4>
+              <ul>${malla.ambitos_conceptuales.map(a => `<li>${a}</li>`).join('')}</ul>
+            </div>
+            <div class="mini-box">
+              <h4>✅ Desempeños de Comprensión</h4>
+              <ul>${malla.desempenos.map(d => `<li>${d}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <h3 style="margin:16px 0 8px;">🛠️ Herramientas Pedagógicas</h3>
+          <div class="grid-4">
+            <div class="mini-box"><h4>📽️ Multimedia</h4><p>Proyector, TV, videos modelo y recursos digitales.</p></div>
+            <div class="mini-box"><h4>🎙️ Auditivas</h4><p>Grabación de voz, lecturas en voz alta y audios.</p></div>
+            <div class="mini-box"><h4>📊 Visuales</h4><p>Mapas mentales, esquemas, líneas de tiempo y cuadros.</p></div>
+            <div class="mini-box"><h4>📄 Textuales</h4><p>Guías #1 a #16, lecturas literarias y listas de cotejo.</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">📋 Planificación Paso a Paso (8 Semanas · 16 Clases)</h3>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+            📌 <strong>Evaluación:</strong> ⬜ Sellos (teoría) + Firmas (avance) + Producto integrador + Sustentación ⭐
+          </div>
+          <div class="table-wrapper">
+            <table class="tabla-proyecto">
+              <thead>
+                <tr>
+                  <th>Semana</th>
+                  <th>Clase</th>
+                  <th>📖 Docente explica</th>
+                  <th>✏️ Estudiante hace</th>
+                  <th>📦 Material</th>
+                  <th>Sello</th>
+                  <th>Firma</th>
+                </tr>
+              </thead>
+              <tbody>${filasHTML}</tbody>
+            </table>
+          </div>
+
+          <div class="integrador-box">
+            <h3>🏆 Producto Integrador y Sustentación</h3>
+            <p><strong>Portafolio final:</strong> ${arq.producto} (reúne los 5 productos parciales corregidos, portada, índice y reflexión final).</p>
+            <p><strong>Sustentación:</strong> ${arq.sustentacion}.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function descargarProyectoHTML() {
+      if (!proyectoActual) return;
+      const { grado, periodo, arq } = proyectoActual;
+      const contenido = document.getElementById('resultados').cloneNode(true);
+      const acciones = contenido.querySelector('.proyecto-acciones');
+      if (acciones) acciones.remove();
+
+      const estilos = document.querySelector('style').innerHTML;
+      const cierreHead = '</' + 'head>';
+      const cierreBody = '</' + 'body>';
+      const cierreHtml = '</' + 'html>';
+
+      const htmlCompleto = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Grado ${grado} - Periodo ${periodo} - ${arq.tituloBase}</title>
+  <style>${estilos}</style>
+${cierreHead}
+<body>
+  <div class="container">
+    ${contenido.innerHTML}
+    <footer>Planeación ABP Lengua Castellana · Grado ${grado} · Periodo ${periodo} · Creado por LuzD-León</footer>
+  </div>
+${cierreBody}
+${cierreHtml}`;
+
+      const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `proyecto-${grado.replace('°', '')}-periodo-${periodo}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copiarProyectoTexto() {
+      if (!proyectoActual) return;
+      const p = proyectoActual;
+      const texto = [
+        `PROYECTO ABP — GRADO ${p.grado} · PERIODO ${p.periodo}`,
+        `Título: ${p.arq.tituloBase}`,
+        `Tópico generativo: ${p.malla.topico_generativo}`,
+        `\nPrompt de lanzamiento:\n${p.promptTexto}`,
+        `\nEstándares (${p.grupo}):\n- ` + p.estSeleccionados.map(e => `${e.factor}: ${e.enunciado}`).join('\n- '),
+        `\nDBA (Grado ${p.grado}):\n- ` + p.dbaSeleccionados.map(d => `DBA #${d.numero}: ${d.enunciado}`).join('\n- '),
+        `\nProducto integrador: ${p.arq.producto}`,
+        `Sustentación: ${p.arq.sustentacion}`
+      ].join('\n');
+      navigator.clipboard.writeText(texto);
+      alert('Resumen del proyecto copiado al portapapeles');
     }
 
     function generarPropositos() {
@@ -448,7 +1073,6 @@
         );
         if (pool.length === 0) pool = [...mallas];
 
-        // Si solo hay 1 periodo filtrado, toma 2 desempeños distintos de ese periodo
         if (pool.length === 1) {
           const m = pool[0];
           const des = [...m.desempenos].sort(() => Math.random() - 0.5);
@@ -512,16 +1136,24 @@
     document.getElementById('tabEstandares').addEventListener('click', () => cambiarVista('estandares'));
     document.getElementById('tabDba').addEventListener('click', () => cambiarVista('dba'));
     document.getElementById('tabMallas').addEventListener('click', () => cambiarVista('mallas'));
+    document.getElementById('tabProyecto').addEventListener('click', () => cambiarVista('proyecto'));
+
     document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
     document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
     document.getElementById('filtroPeriodo').addEventListener('change', mostrarResultados);
     document.getElementById('buscador').addEventListener('input', mostrarResultados);
+
     document.getElementById('btnGenerar').addEventListener('click', generarPropositos);
     document.getElementById('btnRegenerar').addEventListener('click', generarPropositos);
     document.getElementById('btnCopiarPropositos').addEventListener('click', copiarPropositos);
     document.getElementById('btnCerrarPanel').addEventListener('click', () => {
       document.getElementById('panelPropositos').classList.remove('visible');
     });
+
+    document.getElementById('btnCrearProyecto').addEventListener('click', () => generarProyectoAutomatico(false));
+    document.getElementById('btnVariarRol').addEventListener('click', () => generarProyectoAutomatico(true));
+    document.getElementById('proyGrado').addEventListener('change', () => generarProyectoAutomatico(false));
+    document.getElementById('proyPeriodo').addEventListener('change', () => generarProyectoAutomatico(false));
 
     cargarDatos();
   </script>
