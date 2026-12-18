@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Currículo Lengua Castellana</title>
+  <title>Currículo Lengua Castellana (1° a 11°)</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -60,9 +60,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    h1 { margin: 0; color: var(--heading); font-size: 1.6rem; }
+    h1 { margin: 0; color: var(--heading); font-size: 1.55rem; }
     .btn-tema {
       background: var(--surface);
       color: var(--text);
@@ -74,6 +74,29 @@
       font-weight: 500;
     }
     .btn-tema:hover { opacity: 0.85; }
+
+    /* Pestañas */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     .filtros {
       display: flex;
       flex-wrap: wrap;
@@ -105,7 +128,6 @@
     }
     .btn-generar:hover { background: var(--accent-alt-hover); }
 
-    /* Panel de propósitos aleatorios */
     .panel-propositos {
       display: none;
       background: var(--panel-bg);
@@ -148,6 +170,7 @@
     .badge-grado { background: var(--badge-grado-bg); color: var(--badge-grado-text); padding: 3px 8px; border-radius: 4px; }
     .badge-factor { background: var(--badge-factor-bg); color: var(--badge-factor-text); padding: 3px 8px; border-radius: 4px; }
     .enunciado { font-size: 1.05rem; font-weight: 600; margin: 8px 0 12px; color: var(--heading); }
+    .subtitulo-lista { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
     ul { margin: 0 0 14px; padding-left: 20px; color: var(--text-muted); }
     li { margin-bottom: 4px; }
     .btn-copiar {
@@ -160,21 +183,23 @@
       font-size: 0.85rem;
     }
     .btn-copiar:hover { background: var(--accent-hover); }
+    .contador { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>Estándares Básicos — Lengua Castellana</h1>
+      <h1>Currículo Lengua Castellana (1° a 11°)</h1>
       <button id="btnTema" class="btn-tema">🌙 Modo oscuro</button>
     </div>
 
+    <div class="tabs">
+      <button id="tabEstandares" class="tab-btn active">Estándares Básicos</button>
+      <button id="tabDba" class="tab-btn">DBA (Derechos Básicos)</button>
+    </div>
+
     <div class="filtros">
-      <select id="filtroGrado">
-        <option value="">Todos los grados</option>
-        <option value="6°-7°">6° - 7°</option>
-        <option value="8°-9°">8° - 9°</option>
-      </select>
+      <select id="filtroGrado"></select>
       <select id="filtroFactor">
         <option value="">Todos los factores</option>
         <option value="Producción textual">Producción textual</option>
@@ -199,29 +224,65 @@
       </div>
     </div>
 
-    <div id="resultados">Cargando estándares...</div>
+    <div id="contador" class="contador"></div>
+    <div id="resultados">Cargando datos curriculares...</div>
   </div>
 
   <script>
     let estandares = [];
+    let dbas = [];
+    let vistaActual = 'estandares'; // 'estandares' | 'dba'
     let propositosActuales = [];
 
-    // Manejo de tema claro / oscuro
+    const gradosEstandares = ['1°-3°', '4°-5°', '6°-7°', '8°-9°', '10°-11°'];
+    const gradosDba = ['1°', '2°', '3°', '4°', '5°', '6°', '7°', '8°', '9°', '10°', '11°'];
+
+    // Tema claro / oscuro
     const btnTema = document.getElementById('btnTema');
     function aplicarTema(oscuro) {
       document.body.classList.toggle('dark', oscuro);
       btnTema.textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
       localStorage.setItem('temaCurriculo', oscuro ? 'dark' : 'light');
     }
-
     aplicarTema(localStorage.getItem('temaCurriculo') === 'dark');
     btnTema.addEventListener('click', () => {
       aplicarTema(!document.body.classList.contains('dark'));
     });
 
     async function cargarDatos() {
-      const res = await fetch('./data/estandares.json');
-      estandares = await res.json();
+      try {
+        const [resEst, resDba] = await Promise.all([
+          fetch('./data/estandares.json'),
+          fetch('./data/dba.json')
+        ]);
+        estandares = await resEst.json();
+        dbas = await resDba.json();
+        configurarFiltros();
+        mostrarResultados();
+      } catch (err) {
+        document.getElementById('resultados').innerHTML =
+          '<p>Error cargando los archivos JSON. Verifica que los archivos en <code>data/</code> estén guardados correctamente y ábrelo con Live Server.</p>';
+      }
+    }
+
+    function configurarFiltros() {
+      const selectGrado = document.getElementById('filtroGrado');
+      const selectFactor = document.getElementById('filtroFactor');
+
+      const listaGrados = vistaActual === 'estandares' ? gradosEstandares : gradosDba;
+      selectGrado.innerHTML = '<option value="">Todos los grados</option>' +
+        listaGrados.map(g => `<option value="${g}">${g}</option>`).join('');
+
+      selectFactor.style.display = vistaActual === 'estandares' ? 'inline-block' : 'none';
+      document.getElementById('panelPropositos').classList.remove('visible');
+    }
+
+    function cambiarVista(nuevaVista) {
+      vistaActual = nuevaVista;
+      document.getElementById('tabEstandares').classList.toggle('active', vistaActual === 'estandares');
+      document.getElementById('tabDba').classList.toggle('active', vistaActual === 'dba');
+      document.getElementById('buscador').value = '';
+      configurarFiltros();
       mostrarResultados();
     }
 
@@ -229,69 +290,107 @@
       const grado = document.getElementById('filtroGrado').value;
       const factor = document.getElementById('filtroFactor').value;
       const texto = document.getElementById('buscador').value.toLowerCase();
-
-      const filtrados = estandares.filter(e => {
-        const coincideGrado = !grado || e.grupo_grados === grado;
-        const coincideFactor = !factor || e.factor === factor;
-        const coincideTexto = !texto ||
-          e.enunciado.toLowerCase().includes(texto) ||
-          e.subprocesos.some(s => s.toLowerCase().includes(texto));
-        return coincideGrado && coincideFactor && coincideTexto;
-      });
-
       const contenedor = document.getElementById('resultados');
-      if (filtrados.length === 0) {
-        contenedor.innerHTML = '<p>No se encontraron estándares con esos filtros.</p>';
-        return;
-      }
+      const contador = document.getElementById('contador');
 
-      contenedor.innerHTML = filtrados.map((e, i) => `
-        <div class="card">
-          <div class="badges">
-            <span class="badge-grado">${e.grupo_grados}</span>
-            <span class="badge-factor">${e.factor}</span>
+      if (vistaActual === 'estandares') {
+        const filtrados = estandares.filter(e => {
+          const okGrado = !grado || e.grupo_grados === grado;
+          const okFactor = !factor || e.factor === factor;
+          const okTexto = !texto ||
+            e.enunciado.toLowerCase().includes(texto) ||
+            e.subprocesos.some(s => s.toLowerCase().includes(texto));
+          return okGrado && okFactor && okTexto;
+        });
+
+        contador.textContent = `Mostrando ${filtrados.length} estándares`;
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = '<p>No se encontraron estándares con esos filtros.</p>';
+          return;
+        }
+
+        contenedor.innerHTML = filtrados.map((e, i) => `
+          <div class="card">
+            <div class="badges">
+              <span class="badge-grado">${e.grupo_grados}</span>
+              <span class="badge-factor">${e.factor}</span>
+            </div>
+            <div class="enunciado">${e.enunciado}</div>
+            <div class="subtitulo-lista">Subprocesos:</div>
+            <ul>${e.subprocesos.map(s => `<li>${s}</li>`).join('')}</ul>
+            <button class="btn-copiar" onclick="copiarItem(${i})">Copiar estándar</button>
           </div>
-          <div class="enunciado">${e.enunciado}</div>
-          <ul>${e.subprocesos.map(s => `<li>${s}</li>`).join('')}</ul>
-          <button class="btn-copiar" onclick="copiar(${i})">Copiar estándar</button>
-        </div>
-      `).join('');
+        `).join('');
+        window._filtrados = filtrados;
+      } else {
+        const filtrados = dbas.filter(d => {
+          const okGrado = !grado || d.grado === grado;
+          const okTexto = !texto ||
+            d.enunciado.toLowerCase().includes(texto) ||
+            d.evidencias.some(ev => ev.toLowerCase().includes(texto));
+          return okGrado && okTexto;
+        });
 
-      window._filtrados = filtrados;
+        contador.textContent = `Mostrando ${filtrados.length} DBA`;
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = '<p>No se encontraron DBA con esos filtros.</p>';
+          return;
+        }
+
+        contenedor.innerHTML = filtrados.map((d, i) => `
+          <div class="card">
+            <div class="badges">
+              <span class="badge-grado">Grado ${d.grado}</span>
+              <span class="badge-factor">DBA #${d.numero}</span>
+            </div>
+            <div class="enunciado">${d.enunciado}</div>
+            <div class="subtitulo-lista">Evidencias de aprendizaje:</div>
+            <ul>${d.evidencias.map(ev => `<li>${ev}</li>`).join('')}</ul>
+            <button class="btn-copiar" onclick="copiarItem(${i})">Copiar DBA</button>
+          </div>
+        `).join('');
+        window._filtrados = filtrados;
+      }
     }
 
     function generarPropositos() {
       const grado = document.getElementById('filtroGrado').value;
-      let pool = grado ? estandares.filter(e => e.grupo_grados === grado) : [...estandares];
 
-      if (pool.length < 2) pool = [...estandares];
+      if (vistaActual === 'estandares') {
+        let pool = grado ? estandares.filter(e => e.grupo_grados === grado) : [...estandares];
+        if (pool.length < 2) pool = [...estandares];
+        pool.sort(() => Math.random() - 0.5);
 
-      // Mezclar aleatoriamente
-      pool.sort(() => Math.random() - 0.5);
+        const primero = pool[0];
+        const segundo = pool.find(e => e.id !== primero.id && e.factor !== primero.factor) || pool[1];
 
-      const primero = pool[0];
-      // Buscar un segundo estándar de un factor diferente si es posible
-      const segundo = pool.find(e => e.id !== primero.id && e.factor !== primero.factor) || pool[1];
-
-      propositosActuales = [primero, segundo].map((est, idx) => {
-        const subproceso = est.subprocesos[Math.floor(Math.random() * est.subprocesos.length)];
-        return {
+        propositosActuales = [primero, segundo].map((est, idx) => ({
           numero: idx + 1,
-          grado: est.grupo_grados,
-          factor: est.factor,
+          etiqueta: `${est.factor} (${est.grupo_grados})`,
           objetivo: est.enunciado,
-          enfoque: subproceso
-        };
-      });
+          enfoque: est.subprocesos[Math.floor(Math.random() * est.subprocesos.length)]
+        }));
+      } else {
+        let pool = grado ? dbas.filter(d => d.grado === grado) : [...dbas];
+        if (pool.length < 2) pool = [...dbas];
+        pool.sort(() => Math.random() - 0.5);
 
-      const titulo = grado
-        ? `Propósitos sugeridos para el periodo (${grado})`
-        : 'Propósitos sugeridos para el periodo académico';
-      document.getElementById('tituloPropositos').textContent = titulo;
+        propositosActuales = [pool[0], pool[1]].map((dba, idx) => ({
+          numero: idx + 1,
+          etiqueta: `DBA #${dba.numero} (Grado ${dba.grado})`,
+          objetivo: dba.enunciado,
+          enfoque: dba.evidencias[Math.floor(Math.random() * dba.evidencias.length)]
+        }));
+      }
+
+      const tipo = vistaActual === 'estandares' ? 'Estándares' : 'DBA';
+      document.getElementById('tituloPropositos').textContent = grado
+        ? `Propósitos sugeridos (${tipo} · ${grado})`
+        : `Propósitos sugeridos (${tipo})`;
 
       document.getElementById('listaPropositos').innerHTML = propositosActuales.map(p => `
         <div class="proposito-item">
-          <div class="proposito-titulo">Propósito ${p.numero} · ${p.factor} (${p.grado})</div>
+          <div class="proposito-titulo">Propósito ${p.numero} · ${p.etiqueta}</div>
           <div class="enunciado" style="margin: 4px 0;">${p.objetivo}</div>
           <div class="proposito-enfoque"><strong>Enfoque sugerido:</strong> ${p.enfoque}</div>
         </div>
@@ -302,19 +401,23 @@
 
     function copiarPropositos() {
       const texto = propositosActuales.map(p =>
-        `Propósito ${p.numero} (${p.grado} - ${p.factor}):\n${p.objetivo}\nEnfoque: ${p.enfoque}`
+        `Propósito ${p.numero} (${p.etiqueta}):\n${p.objetivo}\nEnfoque: ${p.enfoque}`
       ).join('\n\n');
       navigator.clipboard.writeText(texto);
       alert('Propósitos copiados al portapapeles');
     }
 
-    function copiar(index) {
-      const e = window._filtrados[index];
-      const texto = `[${e.grupo_grados} - ${e.factor}]\n${e.enunciado}\n- ` + e.subprocesos.join('\n- ');
+    function copiarItem(index) {
+      const item = window._filtrados[index];
+      const texto = vistaActual === 'estandares'
+        ? `[${item.grupo_grados} - ${item.factor}]\n${item.enunciado}\n- ` + item.subprocesos.join('\n- ')
+        : `[Grado ${item.grado} - DBA #${item.numero}]\n${item.enunciado}\nEvidencias:\n- ` + item.evidencias.join('\n- ');
       navigator.clipboard.writeText(texto);
-      alert('Estándar copiado al portapapeles');
+      alert('Copiado al portapapeles');
     }
 
+    document.getElementById('tabEstandares').addEventListener('click', () => cambiarVista('estandares'));
+    document.getElementById('tabDba').addEventListener('click', () => cambiarVista('dba'));
     document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
     document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
     document.getElementById('buscador').addEventListener('input', mostrarResultados);
