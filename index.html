@@ -14,10 +14,14 @@
       --border: #d1d5db;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
+      --accent-alt: #7c3aed;
+      --accent-alt-hover: #6d28d9;
       --badge-grado-bg: #dbeafe;
       --badge-grado-text: #1e40af;
       --badge-factor-bg: #e5e7eb;
       --badge-factor-text: #374151;
+      --panel-bg: #eff6ff;
+      --panel-border: #93c5fd;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
@@ -30,10 +34,14 @@
       --border: #374151;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --accent-alt: #8b5cf6;
+      --accent-alt-hover: #7c3aed;
       --badge-grado-bg: #1e3a8a;
       --badge-grado-text: #bfdbfe;
       --badge-factor-bg: #374151;
       --badge-factor-text: #e5e7eb;
+      --panel-bg: #1e293b;
+      --panel-border: #3b82f6;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
 
@@ -84,7 +92,50 @@
       background: var(--bg);
       color: var(--text);
     }
-    input { flex: 1; min-width: 200px; }
+    input { flex: 1; min-width: 180px; }
+    .btn-generar {
+      background: var(--accent-alt);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-generar:hover { background: var(--accent-alt-hover); }
+
+    /* Panel de propósitos aleatorios */
+    .panel-propositos {
+      display: none;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .panel-propositos.visible { display: block; }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .panel-header h2 { margin: 0; font-size: 1.15rem; color: var(--heading); }
+    .proposito-item {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--accent-alt);
+    }
+    .proposito-titulo { font-weight: 700; color: var(--accent-alt); margin-bottom: 6px; font-size: 0.9rem; }
+    .proposito-enfoque { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted); }
+    .panel-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
     .card {
       background: var(--surface);
       padding: 20px;
@@ -133,12 +184,27 @@
         <option value="Ética de la comunicación">Ética de la comunicación</option>
       </select>
       <input type="text" id="buscador" placeholder="Buscar palabra clave..." />
+      <button id="btnGenerar" class="btn-generar">🎲 Generar 2 propósitos</button>
     </div>
+
+    <div id="panelPropositos" class="panel-propositos">
+      <div class="panel-header">
+        <h2 id="tituloPropositos">Propósitos sugeridos para el periodo académico</h2>
+        <button id="btnCerrarPanel" class="btn-tema" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div id="listaPropositos"></div>
+      <div class="panel-acciones">
+        <button id="btnRegenerar" class="btn-generar">🔄 Generar otros</button>
+        <button id="btnCopiarPropositos" class="btn-copiar">📋 Copiar ambos propósitos</button>
+      </div>
+    </div>
+
     <div id="resultados">Cargando estándares...</div>
   </div>
 
   <script>
     let estandares = [];
+    let propositosActuales = [];
 
     // Manejo de tema claro / oscuro
     const btnTema = document.getElementById('btnTema');
@@ -194,6 +260,54 @@
       window._filtrados = filtrados;
     }
 
+    function generarPropositos() {
+      const grado = document.getElementById('filtroGrado').value;
+      let pool = grado ? estandares.filter(e => e.grupo_grados === grado) : [...estandares];
+
+      if (pool.length < 2) pool = [...estandares];
+
+      // Mezclar aleatoriamente
+      pool.sort(() => Math.random() - 0.5);
+
+      const primero = pool[0];
+      // Buscar un segundo estándar de un factor diferente si es posible
+      const segundo = pool.find(e => e.id !== primero.id && e.factor !== primero.factor) || pool[1];
+
+      propositosActuales = [primero, segundo].map((est, idx) => {
+        const subproceso = est.subprocesos[Math.floor(Math.random() * est.subprocesos.length)];
+        return {
+          numero: idx + 1,
+          grado: est.grupo_grados,
+          factor: est.factor,
+          objetivo: est.enunciado,
+          enfoque: subproceso
+        };
+      });
+
+      const titulo = grado
+        ? `Propósitos sugeridos para el periodo (${grado})`
+        : 'Propósitos sugeridos para el periodo académico';
+      document.getElementById('tituloPropositos').textContent = titulo;
+
+      document.getElementById('listaPropositos').innerHTML = propositosActuales.map(p => `
+        <div class="proposito-item">
+          <div class="proposito-titulo">Propósito ${p.numero} · ${p.factor} (${p.grado})</div>
+          <div class="enunciado" style="margin: 4px 0;">${p.objetivo}</div>
+          <div class="proposito-enfoque"><strong>Enfoque sugerido:</strong> ${p.enfoque}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('panelPropositos').classList.add('visible');
+    }
+
+    function copiarPropositos() {
+      const texto = propositosActuales.map(p =>
+        `Propósito ${p.numero} (${p.grado} - ${p.factor}):\n${p.objetivo}\nEnfoque: ${p.enfoque}`
+      ).join('\n\n');
+      navigator.clipboard.writeText(texto);
+      alert('Propósitos copiados al portapapeles');
+    }
+
     function copiar(index) {
       const e = window._filtrados[index];
       const texto = `[${e.grupo_grados} - ${e.factor}]\n${e.enunciado}\n- ` + e.subprocesos.join('\n- ');
@@ -204,6 +318,12 @@
     document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
     document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
     document.getElementById('buscador').addEventListener('input', mostrarResultados);
+    document.getElementById('btnGenerar').addEventListener('click', generarPropositos);
+    document.getElementById('btnRegenerar').addEventListener('click', generarPropositos);
+    document.getElementById('btnCopiarPropositos').addEventListener('click', copiarPropositos);
+    document.getElementById('btnCerrarPanel').addEventListener('click', () => {
+      document.getElementById('panelPropositos').classList.remove('visible');
+    });
 
     cargarDatos();
   </script>
