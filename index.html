@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo Lengua Castellana</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --heading: #111827;
+      --border: #d1d5db;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --badge-grado-bg: #dbeafe;
+      --badge-grado-text: #1e40af;
+      --badge-factor-bg: #e5e7eb;
+      --badge-factor-text: #374151;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --bg: #111827;
+      --surface: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #d1d5db;
+      --heading: #ffffff;
+      --border: #374151;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --badge-grado-bg: #1e3a8a;
+      --badge-grado-text: #bfdbfe;
+      --badge-factor-bg: #374151;
+      --badge-factor-text: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; color: var(--heading); font-size: 1.6rem; }
+    .btn-tema {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .btn-tema:hover { opacity: 0.85; }
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    select, input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    input { flex: 1; min-width: 200px; }
+    .card {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent);
+    }
+    .badges { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; }
+    .badge-grado { background: var(--badge-grado-bg); color: var(--badge-grado-text); padding: 3px 8px; border-radius: 4px; }
+    .badge-factor { background: var(--badge-factor-bg); color: var(--badge-factor-text); padding: 3px 8px; border-radius: 4px; }
+    .enunciado { font-size: 1.05rem; font-weight: 600; margin: 8px 0 12px; color: var(--heading); }
+    ul { margin: 0 0 14px; padding-left: 20px; color: var(--text-muted); }
+    li { margin-bottom: 4px; }
+    .btn-copiar {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-copiar:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Estándares Básicos — Lengua Castellana</h1>
+      <button id="btnTema" class="btn-tema">🌙 Modo oscuro</button>
+    </div>
+
+    <div class="filtros">
+      <select id="filtroGrado">
+        <option value="">Todos los grados</option>
+        <option value="6°-7°">6° - 7°</option>
+        <option value="8°-9°">8° - 9°</option>
+      </select>
+      <select id="filtroFactor">
+        <option value="">Todos los factores</option>
+        <option value="Producción textual">Producción textual</option>
+        <option value="Comprensión e interpretación textual">Comprensión e interpretación textual</option>
+        <option value="Literatura">Literatura</option>
+        <option value="Medios de comunicación y otros sistemas simbólicos">Medios y sistemas simbólicos</option>
+        <option value="Ética de la comunicación">Ética de la comunicación</option>
+      </select>
+      <input type="text" id="buscador" placeholder="Buscar palabra clave..." />
+    </div>
+    <div id="resultados">Cargando estándares...</div>
+  </div>
+
+  <script>
+    let estandares = [];
+
+    // Manejo de tema claro / oscuro
+    const btnTema = document.getElementById('btnTema');
+    function aplicarTema(oscuro) {
+      document.body.classList.toggle('dark', oscuro);
+      btnTema.textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+      localStorage.setItem('temaCurriculo', oscuro ? 'dark' : 'light');
+    }
+
+    aplicarTema(localStorage.getItem('temaCurriculo') === 'dark');
+    btnTema.addEventListener('click', () => {
+      aplicarTema(!document.body.classList.contains('dark'));
+    });
+
+    async function cargarDatos() {
+      const res = await fetch('./data/estandares.json');
+      estandares = await res.json();
+      mostrarResultados();
+    }
+
+    function mostrarResultados() {
+      const grado = document.getElementById('filtroGrado').value;
+      const factor = document.getElementById('filtroFactor').value;
+      const texto = document.getElementById('buscador').value.toLowerCase();
+
+      const filtrados = estandares.filter(e => {
+        const coincideGrado = !grado || e.grupo_grados === grado;
+        const coincideFactor = !factor || e.factor === factor;
+        const coincideTexto = !texto ||
+          e.enunciado.toLowerCase().includes(texto) ||
+          e.subprocesos.some(s => s.toLowerCase().includes(texto));
+        return coincideGrado && coincideFactor && coincideTexto;
+      });
+
+      const contenedor = document.getElementById('resultados');
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = '<p>No se encontraron estándares con esos filtros.</p>';
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map((e, i) => `
+        <div class="card">
+          <div class="badges">
+            <span class="badge-grado">${e.grupo_grados}</span>
+            <span class="badge-factor">${e.factor}</span>
+          </div>
+          <div class="enunciado">${e.enunciado}</div>
+          <ul>${e.subprocesos.map(s => `<li>${s}</li>`).join('')}</ul>
+          <button class="btn-copiar" onclick="copiar(${i})">Copiar estándar</button>
+        </div>
+      `).join('');
+
+      window._filtrados = filtrados;
+    }
+
+    function copiar(index) {
+      const e = window._filtrados[index];
+      const texto = `[${e.grupo_grados} - ${e.factor}]\n${e.enunciado}\n- ` + e.subprocesos.join('\n- ');
+      navigator.clipboard.writeText(texto);
+      alert('Estándar copiado al portapapeles');
+    }
+
+    document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
+    document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
+    document.getElementById('buscador').addEventListener('input', mostrarResultados);
+
+    cargarDatos();
+  </script>
+</body>
+</html>
