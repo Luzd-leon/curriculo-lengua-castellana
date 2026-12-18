@@ -1,1 +1,155 @@
-[]
+[
+  {
+    "id": "REC-GEN-01",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "Colección Libro al Viento (Idartes)",
+    "tipo": "Lectura",
+    "descripcion": "Biblioteca digital gratuita con cuentos, poesía, crónicas y literatura colombiana e internacional listos para leer o descargar.",
+    "url": "https://libroalviento.gov.co/"
+  },
+  {
+    "id": "REC-GEN-02",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "Diccionario de la lengua española (RAE)",
+    "tipo": "Referencia",
+    "descripcion": "Consulta oficial de significados, conjugación de verbos irregulares y dudas ortográficas.",
+    "url": "https://dle.rae.es/"
+  },
+  {
+    "id": "REC-GEN-03",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "FundéuRAE — Dudas del español",
+    "tipo": "Referencia",
+    "descripcion": "Guía rápida de redacción, puntuación, extranjerismos y buen uso del idioma en prensa y textos escolares.",
+    "url": "https://www.fundeu.es/"
+  },
+  {
+    "id": "REC-GEN-04",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "Colombia Aprende — Contenidos para Aprender",
+    "tipo": "Multimedia",
+    "descripcion": "Objetos virtuales de aprendizaje (OVA), guías y actividades interactivas de Lenguaje del MEN de 1° a 11°.",
+    "url": "https://www.colombiaaprende.edu.co/"
+  },
+  {
+    "id": "REC-GEN-05",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "Canva para Educación",
+    "tipo": "Herramienta",
+    "descripcion": "Diseño de afiches, infografías, mapas mentales, líneas de tiempo, portadas de revistas y boletines escolares.",
+    "url": "https://www.canva.com/education/"
+  },
+  {
+    "id": "REC-GEN-06",
+    "grado": "Todos",
+    "periodo": 0,
+    "titulo": "Genially",
+    "tipo": "Herramienta",
+    "descripcion": "Creación de presentaciones interactivas, juegos de repaso y líneas de tiempo literarias.",
+    "url": "https://genially.com/es/"
+  },
+  {
+    "id": "REC-1-3-01",
+    "grado": "1°-3°",
+    "periodo": 1,
+    "titulo": "Maguaré — Cultura y primera infancia",
+    "tipo": "Multimedia",
+    "descripcion": "Cuentos, canciones, adivinanzas, retahílas y juegos de tradición oral colombiana para primeros lectores.",
+    "url": "https://maguare.gov.co/"
+  },
+  {
+    "id": "REC-4-5-01",
+    "grado": "4°-5°",
+    "periodo": 2,
+    "titulo": "Biblioteca Digital de Bogotá — Colección Infantil",
+    "tipo": "Lectura",
+    "descripcion": "Fábulas, mitos, leyendas colombianas y libros ilustrados para trabajar comprensión lectora y tradición oral.",
+    "url": "https://www.bibliotecadigitaldebogota.gov.co/"
+  },
+  {
+    "id": "REC-6-01",
+    "grado": "6°",
+    "periodo": 2,
+    "titulo": "Mitos y Leyendas de Colombia — Banrepcultural",
+    "tipo": "Lectura",
+    "descripcion": "Artículos y relatos de tradición oral de las distintas regiones de Colombia.",
+    "url": "https://enciclopedia.banrepcultural.org/"
+  },
+  {
+    "id": "REC-7-01",
+    "grado": "7°",
+    "periodo": 3,
+    "titulo": "Antología de Poesía — Ciudad Seva",
+    "tipo": "Lectura",
+    "descripcion": "Selección de poemas clásicos y contemporáneos para analizar verso, estrofa, rima y figuras literarias.",
+    "url": "https://ciudadseva.com/biblioteca/indice-autor-poemas/"
+  },
+  {
+    "id": "REC-7-02",
+    "grado": "7°",
+    "periodo": 4,
+    "titulo": "Guía básica de escritura de guion teatral",
+    "tipo": "Referencia",
+    "descripcion": "Referente sobre estructura dramática (actos, escenas, diálogos y acotaciones) en la Biblioteca Virtual Miguel de Cervantes.",
+    "url": "https://www.cervantesvirtual.com/"
+  },
+  {
+    "id": "REC-8-01",
+    "grado": "8°",
+    "periodo": 3,
+    "titulo": "Radio Nacional de Colombia — Música y Patrimonio",
+    "tipo": "Multimedia",
+    "descripcion": "Especiales sonoros y artículos sobre ritmos tradicionales colombianos como memoria e historia nacional.",
+    "url": "https://www.radionacional.co/"
+  },
+  {
+    "id": "REC-8-02",
+    "grado": "8°",
+    "periodo": 3,
+    "titulo": "Poesía Colombiana (José Asunción Silva y Rafael Pombo)",
+    "tipo": "Lectura",
+    "descripcion": "Obras digitalizadas de autores del Romanticismo y Modernismo colombiano en Banrepcultural.",
+    "url": "https://babel.banrepcultural.org/"
+  },
+  {
+    "id": "REC-9-01",
+    "grado": "9°",
+    "periodo": 3,
+    "titulo": "Fundación Gabo — Recursos de Periodismo",
+    "tipo": "Referencia",
+    "descripcion": "Guías sobre crónica, reportaje de personaje, entrevista y ética periodística para proyectos de prensa escolar.",
+    "url": "https://fundaciongabo.org/"
+  },
+  {
+    "id": "REC-9-02",
+    "grado": "9°",
+    "periodo": 4,
+    "titulo": "Banco de sonidos libres para guiones radiales (Pixabay)",
+    "tipo": "Multimedia",
+    "descripcion": "Efectos de sonido y cortinas musicales libres de derechos para producir emisiones radiales escolares.",
+    "url": "https://pixabay.com/es/sound-effects/"
+  },
+  {
+    "id": "REC-10-01",
+    "grado": "10°",
+    "periodo": 2,
+    "titulo": "Literatura Española — Edad Media, Renacimiento y Barroco",
+    "tipo": "Lectura",
+    "descripcion": "Ediciones digitales de obras clásicas como el Cantar de Mio Cid y autores del Siglo de Oro.",
+    "url": "https://www.cervantesvirtual.com/portales/literatura/"
+  },
+  {
+    "id": "REC-11-01",
+    "grado": "11°",
+    "periodo": 2,
+    "titulo": "Biblioteca Digital Mundial (Library of Congress)",
+    "tipo": "Lectura",
+    "descripcion": "Manuscritos, mapas y textos históricos de la Literatura Universal desde la Antigüedad hasta la Edad Moderna.",
+    "url": "https://www.loc.gov/collections/world-digital-library/"
+  }
+]
