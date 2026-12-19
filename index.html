@@ -18,6 +18,8 @@
       --accent-alt-hover: #6d28d9;
       --success: #16a34a;
       --success-hover: #15803d;
+      --lector: #d97706;
+      --lector-hover: #b45309;
       --badge-grado-bg: #dbeafe;
       --badge-grado-text: #1e40af;
       --badge-factor-bg: #e5e7eb;
@@ -43,6 +45,8 @@
       --accent-alt-hover: #7c3aed;
       --success: #22c55e;
       --success-hover: #16a34a;
+      --lector: #f59e0b;
+      --lector-hover: #d97706;
       --badge-grado-bg: #1e3a8a;
       --badge-grado-text: #bfdbfe;
       --badge-factor-bg: #374151;
@@ -96,14 +100,14 @@
       margin-bottom: 16px;
     }
     .tab-btn {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
     .tab-btn.active {
       background: var(--accent);
@@ -117,6 +121,10 @@
     .tab-btn.tab-recursos.active {
       background: var(--success);
       border-color: var(--success);
+    }
+    .tab-btn.tab-lector.active {
+      background: var(--lector);
+      border-color: var(--lector);
     }
 
     .filtros {
@@ -176,6 +184,19 @@
       display: inline-block;
     }
     .btn-exito:hover { background: var(--success-hover); }
+    .btn-lector {
+      background: var(--lector);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-lector:hover { background: var(--lector-hover); }
 
     .btn-guia-fila {
       margin-top: 8px;
@@ -230,6 +251,7 @@
       border-left: 4px solid var(--accent);
     }
     .card.card-recurso { border-left-color: var(--success); }
+    .card.card-lector { border-left-color: var(--lector); }
     .badges { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; flex-wrap: wrap; }
     .badge-grado { background: var(--badge-grado-bg); color: var(--badge-grado-text); padding: 3px 8px; border-radius: 4px; }
     .badge-factor { background: var(--badge-factor-bg); color: var(--badge-factor-text); padding: 3px 8px; border-radius: 4px; }
@@ -275,6 +297,16 @@
       font-style: italic;
       margin-bottom: 16px;
     }
+    .lector-box {
+      background: var(--td-material);
+      border-left: 5px solid var(--lector);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .lector-box h4 { margin: 0 0 6px; color: var(--heading); }
+    .lector-box a { color: var(--accent); font-weight: 600; }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -446,9 +478,7 @@
       border-top: 1px dashed #cbd5e1;
       font-size: 0.86rem;
     }
-    .guia-seccion {
-      margin-bottom: 16px;
-    }
+    .guia-seccion { margin-bottom: 16px; }
     .guia-seccion h3 {
       font-size: 0.98rem;
       color: #1e3a8a;
@@ -524,7 +554,6 @@
       .col-estudiante { background: #f0fdf4 !important; }
       .col-material { background: #fef3c7 !important; }
 
-      /* Modo impresión exclusiva de la Guía de Aula */
       body.imprimiendo-guia .container { display: none !important; }
       body.imprimiendo-guia .modal-overlay {
         position: static !important;
@@ -555,6 +584,7 @@
       <button id="tabDba" class="tab-btn">DBA (Derechos Básicos)</button>
       <button id="tabMallas" class="tab-btn">Malla Curricular</button>
       <button id="tabProyecto" class="tab-btn tab-proyecto">🚀 Generar Proyecto</button>
+      <button id="tabLector" class="tab-btn tab-lector">📖 Plan Lector</button>
       <button id="tabRecursos" class="tab-btn tab-recursos">📚 Recursos</button>
     </div>
 
@@ -574,6 +604,13 @@
         <option value="2">Periodo 2</option>
         <option value="3">Periodo 3</option>
         <option value="4">Periodo 4</option>
+      </select>
+      <select id="filtroGenero" style="display: none;">
+        <option value="">Todos los géneros</option>
+        <option value="Narrativo">Narrativo</option>
+        <option value="Lírico">Lírico</option>
+        <option value="Dramático">Dramático</option>
+        <option value="Ensayo / Crónica">Ensayo / Crónica</option>
       </select>
       <select id="filtroTipo" style="display: none;">
         <option value="">Todos los tipos</option>
@@ -645,6 +682,7 @@
     let estandares = [];
     let dbas = [];
     let mallas = [];
+    let planLector = [];
     let recursos = [];
     let vistaActual = 'estandares';
     let propositosActuales = [];
@@ -736,15 +774,17 @@
 
     async function cargarDatos() {
       try {
-        const [resEst, resDba, resMallas, resRec] = await Promise.all([
+        const [resEst, resDba, resMallas, resLector, resRec] = await Promise.all([
           fetch('./data/estandares.json'),
           fetch('./data/dba.json'),
           fetch('./data/mallas.json'),
+          fetch('./data/plan_lector.json'),
           fetch('./data/recursos.json')
         ]);
         estandares = await resEst.json();
         dbas = await resDba.json();
         mallas = await resMallas.json();
+        planLector = await resLector.json();
         recursos = await resRec.json();
 
         document.getElementById('proyGrado').innerHTML = gradosIndividuales
@@ -755,7 +795,7 @@
         mostrarResultados();
       } catch (err) {
         document.getElementById('resultados').innerHTML =
-          '<p>Error cargando los archivos JSON. Verifica que los archivos en <code>data/</code> estén guardados sin errores de sintaxis y abre el visor con Live Server.</p>';
+          '<p>Error cargando los archivos JSON. Verifica que los archivos en <code>data/</code> (incluyendo <code>plan_lector.json</code>) estén guardados sin errores de sintaxis y abre el visor con Live Server.</p>';
       }
     }
 
@@ -777,6 +817,7 @@
       const selectGrado = document.getElementById('filtroGrado');
       const selectFactor = document.getElementById('filtroFactor');
       const selectPeriodo = document.getElementById('filtroPeriodo');
+      const selectGenero = document.getElementById('filtroGenero');
       const selectTipo = document.getElementById('filtroTipo');
       const btnGenerar = document.getElementById('btnGenerar');
 
@@ -793,11 +834,13 @@
       }
 
       selectFactor.style.display = vistaActual === 'estandares' ? 'inline-block' : 'none';
-      selectPeriodo.style.display = vistaActual === 'mallas' ? 'inline-block' : 'none';
+      selectPeriodo.style.display = (vistaActual === 'mallas' || vistaActual === 'lector') ? 'inline-block' : 'none';
+      selectGenero.style.display = vistaActual === 'lector' ? 'inline-block' : 'none';
       selectTipo.style.display = vistaActual === 'recursos' ? 'inline-block' : 'none';
-      btnGenerar.style.display = vistaActual === 'recursos' ? 'none' : 'inline-block';
+      btnGenerar.style.display = (vistaActual === 'recursos' || vistaActual === 'lector') ? 'none' : 'inline-block';
 
       selectPeriodo.value = '';
+      selectGenero.value = '';
       selectTipo.value = '';
       document.getElementById('panelPropositos').classList.remove('visible');
     }
@@ -808,6 +851,7 @@
       document.getElementById('tabDba').classList.toggle('active', vistaActual === 'dba');
       document.getElementById('tabMallas').classList.toggle('active', vistaActual === 'mallas');
       document.getElementById('tabProyecto').classList.toggle('active', vistaActual === 'proyecto');
+      document.getElementById('tabLector').classList.toggle('active', vistaActual === 'lector');
       document.getElementById('tabRecursos').classList.toggle('active', vistaActual === 'recursos');
       document.getElementById('buscador').value = '';
       configurarFiltros();
@@ -823,6 +867,7 @@
       const grado = document.getElementById('filtroGrado').value;
       const factor = document.getElementById('filtroFactor').value;
       const periodo = document.getElementById('filtroPeriodo').value;
+      const genero = document.getElementById('filtroGenero').value;
       const tipo = document.getElementById('filtroTipo').value;
       const texto = document.getElementById('buscador').value.toLowerCase();
       const contenedor = document.getElementById('resultados');
@@ -923,6 +968,45 @@
         `).join('');
         window._filtrados = filtrados;
 
+      } else if (vistaActual === 'lector') {
+        const filtrados = planLector.filter(l => {
+          const okGrado = !grado || l.grado === grado;
+          const okPeriodo = !periodo || String(l.periodo) === periodo;
+          const okGenero = !genero || l.genero === genero;
+          const okTexto = !texto ||
+            l.titulo.toLowerCase().includes(texto) ||
+            l.autor.toLowerCase().includes(texto) ||
+            l.enfoque.toLowerCase().includes(texto) ||
+            l.portal.toLowerCase().includes(texto);
+          return okGrado && okPeriodo && okGenero && okTexto;
+        });
+
+        contador.textContent = `Mostrando ${filtrados.length} obras del Plan Lector`;
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = '<p>No se encontraron obras con esos filtros.</p>';
+          return;
+        }
+
+        contenedor.innerHTML = filtrados.map((l, i) => `
+          <div class="card card-lector">
+            <div class="badges">
+              <span class="badge-grado">Grado ${l.grado}</span>
+              <span class="badge-factor">Periodo ${l.periodo}</span>
+              <span class="badge-factor">${l.genero}</span>
+              <span class="badge-factor">Portal: ${l.portal}</span>
+            </div>
+            <div class="enunciado">📖 ${l.titulo}</div>
+            <p style="margin:0 0 6px; font-size:0.92rem;"><strong>Autor:</strong> ${l.autor}</p>
+            <p style="margin:0 0 14px; color:var(--text-muted); font-size:0.92rem;"><strong>Enfoque pedagógico:</strong> ${l.enfoque}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn-lector" href="${l.url}" target="_blank" rel="noopener noreferrer">🔗 Ir a ${l.portal}</a>
+              <button class="btn-copiar" onclick="copiarItem(${i})">Copiar ficha</button>
+              <button class="btn-generar" onclick="abrirProyectoDesdeMalla('${l.grado}', ${l.periodo})">🚀 Ver proyecto P${l.periodo}</button>
+            </div>
+          </div>
+        `).join('');
+        window._filtrados = filtrados;
+
       } else if (vistaActual === 'recursos') {
         const filtrados = recursos.filter(r => {
           const okGrado = !grado || r.grado === grado;
@@ -965,6 +1049,12 @@
       cambiarVista('proyecto');
     }
 
+    function obtenerLecturasProyecto(grado, periodo) {
+      const exactas = planLector.filter(l => l.grado === grado && l.periodo === periodo);
+      if (exactas.length > 0) return exactas;
+      return planLector.filter(l => l.grado === grado).slice(0, 2);
+    }
+
     function seleccionarAlineados(lista, textoReferencia, campoTexto, cantidad) {
       const palabras = textoReferencia
         .toLowerCase()
@@ -998,9 +1088,10 @@
       return arquetiposABP[indiceRolExtra];
     }
 
-    function construirPlan8Semanas(malla, arq) {
+    function construirPlan8Semanas(malla, arq, lecturas) {
       const ambitos = malla.ambitos_conceptuales;
       const desempenos = malla.desempenos;
+      const lecturaPrincipal = lecturas[0] ? `"${lecturas[0].titulo}" (${lecturas[0].autor})` : 'la lectura seleccionada del Plan Lector';
       const semanas = [];
 
       semanas.push({
@@ -1023,16 +1114,16 @@
           {
             clase: 'Clase 2',
             enfoque: 'Planeación y ruta de trabajo del periodo',
-            objetivo: `Organizar el cronograma de 8 semanas y definir el enfoque personal para construir ${arq.producto}.`,
-            docente: `<strong>Plan de trabajo y diagnóstico.</strong> Explica la ruta de 8 semanas, los criterios de evaluación y las partes del producto: ${arq.producto}.`,
+            objetivo: `Organizar el cronograma de 8 semanas y explorar la lectura base: ${lecturaPrincipal}.`,
+            docente: `<strong>Plan de trabajo y Plan Lector.</strong> Explica la ruta de 8 semanas, las partes del producto (${arq.producto}) y presenta la obra sugerida: ${lecturaPrincipal}.`,
             estudiante: [
               'Copia o pega el cronograma de 8 semanas en el cuaderno.',
-              'Elige la temática o enfoque personal para tu proyecto.',
+              `Explora el título y autor de ${lecturaPrincipal} y formula una hipótesis de lectura.`,
               'Registra en la bitácora tu meta personal para el periodo.'
             ],
             tiempo: '40 min',
-            entrega: 'Cronograma y elección de tema',
-            material: ['Guía #2: Cronograma de 8 semanas', 'Lista de temáticas sugeridas']
+            entrega: 'Cronograma e hipótesis de lectura',
+            material: ['Guía #2: Cronograma de 8 semanas', `Lectura Plan Lector: ${lecturaPrincipal}`]
           }
         ]
       });
@@ -1051,15 +1142,15 @@
               clase: 'Clase 1',
               enfoque: ambito,
               objetivo: `Comprender y aplicar los conceptos clave de "${ambito}" en un primer borrador.`,
-              docente: `<strong>Exploración conceptual:</strong> ${ambito}. Modela ejemplos concretos y explica las pautas para trabajar este eje.`,
+              docente: `<strong>Exploración conceptual:</strong> ${ambito}. Modela ejemplos concretos apoyándose en ${lecturaPrincipal} y explica las pautas para trabajar este eje.`,
               estudiante: [
                 'Toma apuntes en un esquema (mapa conceptual o cuadro) sobre el tema explicado.',
-                'Analiza el texto o ejemplo modelo entregado en la guía.',
+                `Analiza el fragmento o texto modelo de ${lecturaPrincipal} entregado en la guía.`,
                 `Elabora el primer borrador del producto parcial #${idx + 1} aplicando lo aprendido.`
               ],
               tiempo: '40 min',
               entrega: `Borrador producto #${idx + 1}`,
-              material: [`Guía #${guiaA}: Conceptualización y texto modelo`, 'Esquema guía para el borrador']
+              material: [`Guía #${guiaA}: Conceptualización y texto modelo`, `Fragmento de apoyo: ${lecturaPrincipal}`]
             },
             {
               clase: 'Clase 2',
@@ -1170,12 +1261,27 @@
 
       const estSeleccionados = seleccionarAlineados(estGrado, textoMalla, 'enunciado', 2);
       const dbaSeleccionados = seleccionarAlineados(dbaGrado, textoMalla, 'enunciado', 2);
+      const lecturas = obtenerLecturasProyecto(grado, periodo);
       const arq = detectarArquetipo(malla, variar);
-      const semanas = construirPlan8Semanas(malla, arq);
+      const semanas = construirPlan8Semanas(malla, arq, lecturas);
 
       const promptTexto = `Imagina que eres ${arq.rol}. Tu misión durante estas 8 semanas será responder al reto: "${malla.topico_generativo}". Para lograrlo, explorarás temas como ${malla.ambitos_conceptuales.slice(0, 3).join('; ')} y construirás paso a paso tu producto integrador: ${arq.producto}, que presentarás al final en una muestra frente a tus compañeros.`;
 
-      proyectoActual = { grado, periodo, grupo, malla, estSeleccionados, dbaSeleccionados, arq, semanas, promptTexto };
+      proyectoActual = { grado, periodo, grupo, malla, estSeleccionados, dbaSeleccionados, lecturas, arq, semanas, promptTexto };
+
+      const bloqueLecturas = lecturas.length > 0 ? `
+        <div class="lector-box">
+          <h4>📖 Lectura(s) sugerida(s) del Plan Lector (Grado ${grado})</h4>
+          <ul style="margin:0; padding-left:18px;">
+            ${lecturas.map(l => `
+              <li>
+                <strong>${l.titulo}</strong> — <em>${l.autor}</em> (${l.genero}). ${l.enfoque}
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer">[Abrir en ${l.portal}]</a>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      ` : '';
 
       const filasHTML = semanas.map((s, sIdx) =>
         s.clases.map((c, cIdx) => `
@@ -1216,6 +1322,8 @@
           <h3 style="margin-top:0;">🎬 Prompt de Lanzamiento (Semana 1)</h3>
           <div class="prompt-box">“${promptTexto}”</div>
 
+          ${bloqueLecturas}
+
           <h3 style="margin:16px 0 8px;">🎯 Alineación Curricular Automática</h3>
           <div class="grid-2">
             <div class="mini-box">
@@ -1248,7 +1356,7 @@
             <div class="mini-box"><h4>📽️ Multimedia</h4><p>Proyector, TV, videos modelo y recursos digitales.</p></div>
             <div class="mini-box"><h4>🎙️ Auditivas</h4><p>Grabación de voz, lecturas en voz alta y audios.</p></div>
             <div class="mini-box"><h4>📊 Visuales</h4><p>Mapas mentales, esquemas, líneas de tiempo y cuadros.</p></div>
-            <div class="mini-box"><h4>📄 Textuales</h4><p>Guías #1 a #16, lecturas literarias y listas de cotejo.</p></div>
+            <div class="mini-box"><h4>📄 Textuales</h4><p>Guías #1 a #16, lecturas del Plan Lector y listas de cotejo.</p></div>
           </div>
         </div>
 
@@ -1301,12 +1409,13 @@
 
     function renderizarHojaGuia() {
       if (!proyectoActual || !guiaActualMeta) return;
-      const { grado, periodo, arq, malla, estSeleccionados, dbaSeleccionados } = proyectoActual;
+      const { grado, periodo, arq, malla, estSeleccionados, dbaSeleccionados, lecturas } = proyectoActual;
       const { semanaObj, claseObj, guiaNum } = guiaActualMeta;
       const incluirDua = document.getElementById('checkDua').checked;
 
       const estRef = estSeleccionados[0] ? `${estSeleccionados[0].factor}: ${estSeleccionados[0].enunciado}` : '';
       const dbaRef = dbaSeleccionados[0] ? `DBA #${dbaSeleccionados[0].numero}: ${dbaSeleccionados[0].enunciado}` : '';
+      const lecturaRef = lecturas[0] ? `${lecturas[0].titulo} (${lecturas[0].autor}) — ${lecturas[0].portal}` : '';
 
       const bloqueDua = incluirDua ? `
         <div class="guia-seccion">
@@ -1346,6 +1455,7 @@
             <p style="margin:0; font-size:0.83rem; color:#475569;"><strong>Tópico generativo:</strong> ${malla.topico_generativo}</p>
             ${dbaRef ? `<p style="margin:4px 0 0; font-size:0.8rem; color:#475569;"><strong>Referente:</strong> ${dbaRef}</p>` : ''}
             ${estRef ? `<p style="margin:2px 0 0; font-size:0.8rem; color:#475569;"><strong>Estándar:</strong> ${estRef}</p>` : ''}
+            ${lecturaRef ? `<p style="margin:2px 0 0; font-size:0.8rem; color:#92400e;"><strong>📖 Plan Lector:</strong> ${lecturaRef}</p>` : ''}
           </div>
         </div>
 
@@ -1501,11 +1611,15 @@ ${cierreHtml}`;
     function copiarProyectoTexto() {
       if (!proyectoActual) return;
       const p = proyectoActual;
+      const lecturasTxt = p.lecturas.length
+        ? '\nPlan Lector:\n- ' + p.lecturas.map(l => `${l.titulo} (${l.autor})`).join('\n- ')
+        : '';
       const texto = [
         `PROYECTO ABP — GRADO ${p.grado} · PERIODO ${p.periodo}`,
         `Título: ${p.arq.tituloBase}`,
         `Tópico generativo: ${p.malla.topico_generativo}`,
         `\nPrompt de lanzamiento:\n${p.promptTexto}`,
+        lecturasTxt,
         `\nEstándares (${p.grupo}):\n- ` + p.estSeleccionados.map(e => `${e.factor}: ${e.enunciado}`).join('\n- '),
         `\nDBA (Grado ${p.grado}):\n- ` + p.dbaSeleccionados.map(d => `DBA #${d.numero}: ${d.enunciado}`).join('\n- '),
         `\nProducto integrador: ${p.arq.producto}`,
@@ -1606,6 +1720,8 @@ ${cierreHtml}`;
         texto = `[Grado ${item.grado} - DBA #${item.numero}]\n${item.enunciado}\nEvidencias:\n- ` + item.evidencias.join('\n- ');
       } else if (vistaActual === 'mallas') {
         texto = `[Grado ${item.grado} - Periodo ${item.periodo}]\nTópico: ${item.topico_generativo}\n\nÁmbitos:\n- ${item.ambitos_conceptuales.join('\n- ')}\n\nDesempeños:\n- ${item.desempenos.join('\n- ')}`;
+      } else if (vistaActual === 'lector') {
+        texto = `📖 ${item.titulo} — ${item.autor}\nGrado ${item.grado} · Periodo ${item.periodo} (${item.genero})\nEnfoque: ${item.enfoque}\n${item.url}`;
       } else {
         texto = `${item.titulo} (${item.tipo})\n${item.descripcion}\n${item.url}`;
       }
@@ -1617,11 +1733,13 @@ ${cierreHtml}`;
     document.getElementById('tabDba').addEventListener('click', () => cambiarVista('dba'));
     document.getElementById('tabMallas').addEventListener('click', () => cambiarVista('mallas'));
     document.getElementById('tabProyecto').addEventListener('click', () => cambiarVista('proyecto'));
+    document.getElementById('tabLector').addEventListener('click', () => cambiarVista('lector'));
     document.getElementById('tabRecursos').addEventListener('click', () => cambiarVista('recursos'));
 
     document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
     document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
     document.getElementById('filtroPeriodo').addEventListener('change', mostrarResultados);
+    document.getElementById('filtroGenero').addEventListener('change', mostrarResultados);
     document.getElementById('filtroTipo').addEventListener('change', mostrarResultados);
     document.getElementById('buscador').addEventListener('input', mostrarResultados);
 
