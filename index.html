@@ -130,7 +130,7 @@
       box-shadow: var(--shadow);
       align-items: center;
     }
-    select, input {
+    select, input[type="text"] {
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -138,7 +138,7 @@
       background: var(--bg);
       color: var(--text);
     }
-    input { flex: 1; min-width: 180px; }
+    input[type="text"] { flex: 1; min-width: 180px; }
     .btn-generar {
       background: var(--accent-alt);
       color: #fff;
@@ -176,6 +176,20 @@
       display: inline-block;
     }
     .btn-exito:hover { background: var(--success-hover); }
+
+    .btn-guia-fila {
+      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .btn-guia-fila:hover { background: var(--accent-hover); }
 
     .panel-propositos {
       display: none;
@@ -215,9 +229,7 @@
       box-shadow: var(--shadow);
       border-left: 4px solid var(--accent);
     }
-    .card.card-recurso {
-      border-left-color: var(--success);
-    }
+    .card.card-recurso { border-left-color: var(--success); }
     .badges { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; flex-wrap: wrap; }
     .badge-grado { background: var(--badge-grado-bg); color: var(--badge-grado-text); padding: 3px 8px; border-radius: 4px; }
     .badge-factor { background: var(--badge-factor-bg); color: var(--badge-factor-text); padding: 3px 8px; border-radius: 4px; }
@@ -294,7 +306,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.84rem;
-      min-width: 880px;
+      min-width: 900px;
       background: var(--surface);
     }
     table.tabla-proyecto th {
@@ -335,6 +347,166 @@
     }
     .integrador-box h3 { margin: 0 0 8px; color: var(--heading); }
 
+    /* ===== MODAL GUÍA DE AULA (CLASE A CLASE) ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal-guia {
+      background: #ffffff;
+      color: #111827;
+      width: 100%;
+      max-width: 840px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      margin: 10px auto;
+    }
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    .toolbar-izq, .toolbar-der {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toggle-dua {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .hoja-guia {
+      padding: 28px 34px;
+      background: #ffffff;
+      color: #111827;
+    }
+    .guia-encabezado {
+      border: 2px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .guia-encabezado-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .guia-encabezado-top h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #1e3a8a;
+    }
+    .guia-badge {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .guia-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+    .guia-campos-estudiante {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.86rem;
+    }
+    .guia-seccion {
+      margin-bottom: 16px;
+    }
+    .guia-seccion h3 {
+      font-size: 0.98rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 4px;
+      margin: 0 0 8px;
+    }
+    .guia-caja {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .guia-caja-dua {
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      border-left: 4px solid #7c3aed;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .guia-espacio-trabajo {
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      min-height: 95px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    .guia-cierre-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .guia-casilla-control {
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 76px;
+    }
+    .guia-pie {
+      margin-top: 20px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
     footer {
       text-align: center;
       margin-top: 32px;
@@ -344,13 +516,30 @@
 
     @media print {
       body { background: #fff !important; color: #111 !important; padding: 0; }
-      .header, .tabs, .filtros, .proyecto-acciones, .panel-propositos, .contador, .btn-copiar { display: none !important; }
+      .header, .tabs, .filtros, .proyecto-acciones, .panel-propositos, .contador, .btn-copiar, .btn-guia-fila { display: none !important; }
       .container { max-width: 100%; }
       .card, .portada-proyecto, .integrador-box { box-shadow: none; break-inside: avoid; }
       table.tabla-proyecto { min-width: 100%; font-size: 0.75rem; }
       .col-docente { background: #f0f7ff !important; }
       .col-estudiante { background: #f0fdf4 !important; }
       .col-material { background: #fef3c7 !important; }
+
+      /* Modo impresión exclusiva de la Guía de Aula */
+      body.imprimiendo-guia .container { display: none !important; }
+      body.imprimiendo-guia .modal-overlay {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.imprimiendo-guia .modal-guia {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      body.imprimiendo-guia .modal-toolbar { display: none !important; }
+      body.imprimiendo-guia .hoja-guia { padding: 8px 12px !important; }
     }
   </style>
 </head>
@@ -428,7 +617,28 @@
     <div id="contador" class="contador"></div>
     <div id="resultados">Cargando datos curriculares...</div>
 
-    <footer>Repositorio Curricular · Lengua Castellana · Creado por LuzD-León</footer>
+    <footer>Repositorio Curricular · Lengua Castellana · creado por LuzD-León</footer>
+  </div>
+
+  <!-- Modal Generador de Guías de Aula (Clase a Clase) -->
+  <div id="modalGuia" class="modal-overlay" aria-hidden="true">
+    <div class="modal-guia">
+      <div class="modal-toolbar">
+        <div class="toolbar-izq">
+          <strong id="modalTituloGuia">Guía de Aula</strong>
+          <label class="toggle-dua">
+            <input type="checkbox" id="checkDua" checked />
+            ♿ Incluir DUA y ruta modular
+          </label>
+        </div>
+        <div class="toolbar-der">
+          <button class="btn-exito" onclick="imprimirGuiaActual()">🖨️ Imprimir / PDF</button>
+          <button class="btn-copiar" onclick="descargarGuiaHTML()">⬇️ Descargar HTML</button>
+          <button class="btn-tema" onclick="cerrarModalGuia()" style="padding: 6px 12px;">✕ Cerrar</button>
+        </div>
+      </div>
+      <div id="contenidoHojaGuia" class="hoja-guia"></div>
+    </div>
   </div>
 
   <script>
@@ -440,6 +650,7 @@
     let propositosActuales = [];
     let indiceRolExtra = 0;
     let proyectoActual = null;
+    let guiaActualMeta = null;
 
     const gradosEstandares = ['1°-3°', '4°-5°', '6°-7°', '8°-9°', '10°-11°'];
     const gradosIndividuales = ['1°', '2°', '3°', '4°', '5°', '6°', '7°', '8°', '9°', '10°', '11°'];
@@ -797,6 +1008,8 @@
         clases: [
           {
             clase: 'Clase 1',
+            enfoque: 'Lanzamiento del proyecto y activación de saberes previos',
+            objetivo: `Comprender el reto "${arq.tituloBase}" y activar conocimientos previos en torno al tópico: ${malla.topico_generativo}`,
             docente: `<strong>Lanzamiento del proyecto.</strong> Presenta el reto "${arq.tituloBase}", el rol de ${arq.rol} y el tópico generativo: "${malla.topico_generativo}". Explica la bitácora y el sistema de sellos/firmas.`,
             estudiante: [
               'Escucha la presentación del proyecto y el producto integrador.',
@@ -809,6 +1022,8 @@
           },
           {
             clase: 'Clase 2',
+            enfoque: 'Planeación y ruta de trabajo del periodo',
+            objetivo: `Organizar el cronograma de 8 semanas y definir el enfoque personal para construir ${arq.producto}.`,
             docente: `<strong>Plan de trabajo y diagnóstico.</strong> Explica la ruta de 8 semanas, los criterios de evaluación y las partes del producto: ${arq.producto}.`,
             estudiante: [
               'Copia o pega el cronograma de 8 semanas en el cuaderno.',
@@ -834,6 +1049,8 @@
           clases: [
             {
               clase: 'Clase 1',
+              enfoque: ambito,
+              objetivo: `Comprender y aplicar los conceptos clave de "${ambito}" en un primer borrador.`,
               docente: `<strong>Exploración conceptual:</strong> ${ambito}. Modela ejemplos concretos y explica las pautas para trabajar este eje.`,
               estudiante: [
                 'Toma apuntes en un esquema (mapa conceptual o cuadro) sobre el tema explicado.',
@@ -846,6 +1063,8 @@
             },
             {
               clase: 'Clase 2',
+              enfoque: `Taller de producción y corrección · ${ambito}`,
+              objetivo: desempeno,
               docente: `<strong>Taller práctico y corrección:</strong> Retroalimenta borradores con enfoque en el desempeño: "${desempeno}". Revisa ortografía, cohesión y presentación.`,
               estudiante: [
                 'Revisa tu borrador usando la lista de cotejo y los aportes de tus compañeros.',
@@ -865,6 +1084,8 @@
         clases: [
           {
             clase: 'Clase 1',
+            enfoque: 'Integración y diseño del producto final',
+            objetivo: `Ensamblar los productos parciales en el portafolio integrador: ${arq.producto}.`,
             docente: `<strong>Ensamble del producto integrador.</strong> Orienta la articulación de los 5 productos parciales dentro de "${arq.producto}".`,
             estudiante: [
               'Reúne los productos corregidos de las semanas 2 a 6.',
@@ -877,6 +1098,8 @@
           },
           {
             clase: 'Clase 2',
+            enfoque: 'Revisión de calidad, estilo y reflexión metacognitiva',
+            objetivo: 'Verificar la calidad formal, ortográfica y comunicativa del portafolio antes de la sustentación.',
             docente: '<strong>Revisión final y estilo.</strong> Verifica el cumplimiento de todos los criterios de calidad, ortografía y propósito comunicativo.',
             estudiante: [
               'Aplica la lista de chequeo final a todo tu portafolio.',
@@ -895,6 +1118,8 @@
         clases: [
           {
             clase: 'Clase 1',
+            enfoque: 'Preparación y ensayo de la sustentación oral',
+            objetivo: 'Estructurar y ensayar la presentación oral utilizando recursos verbales y no verbales adecuados.',
             docente: '<strong>Preparación de la sustentación.</strong> Explica pautas de expresión oral (volumen, tono, postura, tiempo) y uso del apoyo visual.',
             estudiante: [
               'Elabora el guion breve de presentación (3 a 5 minutos).',
@@ -907,6 +1132,8 @@
           },
           {
             clase: 'Clase 2',
+            enfoque: 'Sustentación final, entrega y autoevaluación',
+            objetivo: `Socializar el producto final mediante "${arq.sustentacion}" y valorar el propio proceso de aprendizaje.`,
             docente: `<strong>Sustentación final y cierre.</strong> Modera las presentaciones (${arq.sustentacion}) y realiza retroalimentación formativa.`,
             estudiante: [
               `Realiza tu presentación: ${arq.sustentacion}.`,
@@ -950,10 +1177,10 @@
 
       proyectoActual = { grado, periodo, grupo, malla, estSeleccionados, dbaSeleccionados, arq, semanas, promptTexto };
 
-      const filasHTML = semanas.map(s =>
-        s.clases.map((c, idx) => `
+      const filasHTML = semanas.map((s, sIdx) =>
+        s.clases.map((c, cIdx) => `
           <tr>
-            ${idx === 0 ? `<td class="col-semana" rowspan="2">Semana ${s.semana}</td>` : ''}
+            ${cIdx === 0 ? `<td class="col-semana" rowspan="2">Semana ${s.semana}</td>` : ''}
             <td><strong>${c.clase}</strong></td>
             <td class="col-docente">${c.docente}</td>
             <td class="col-estudiante">
@@ -964,6 +1191,7 @@
             </td>
             <td class="col-material">
               ${c.material.map(r => `<div>📄 ${r}</div>`).join('')}
+              <button class="btn-guia-fila" onclick="abrirGuiaClase(${sIdx}, ${cIdx})">📄 Crear Guía #${sIdx * 2 + cIdx + 1}</button>
             </td>
             <td class="col-sello">${c.esFinal ? '⭐' : '⬜'}</td>
             <td class="col-firma">_______</td>
@@ -1027,7 +1255,7 @@
         <div class="card">
           <h3 style="margin-top:0;">📋 Planificación Paso a Paso (8 Semanas · 16 Clases)</h3>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
-            📌 <strong>Evaluación:</strong> ⬜ Sellos (teoría) + Firmas (avance) + Producto integrador + Sustentación ⭐
+            📌 <strong>Evaluación:</strong> ⬜ Sellos (teoría) + Firmas (avance) + Producto integrador + Sustentación ⭐ · Haz clic en <strong>Crear Guía</strong> en cualquier clase para generar su hoja imprimible.
           </div>
           <div class="table-wrapper">
             <table class="tabla-proyecto">
@@ -1037,7 +1265,7 @@
                   <th>Clase</th>
                   <th>📖 Docente explica</th>
                   <th>✏️ Estudiante hace</th>
-                  <th>📦 Material</th>
+                  <th>📦 Material y Guía</th>
                   <th>Sello</th>
                   <th>Firma</th>
                 </tr>
@@ -1055,12 +1283,190 @@
       `;
     }
 
+    // ===== GENERADOR DE GUÍAS DE AULA (CLASE A CLASE) =====
+    function abrirGuiaClase(semanaIdx, claseIdx) {
+      if (!proyectoActual) return;
+      const semanaObj = proyectoActual.semanas[semanaIdx];
+      const claseObj = semanaObj.clases[claseIdx];
+      const guiaNum = semanaIdx * 2 + claseIdx + 1;
+
+      guiaActualMeta = { semanaObj, claseObj, guiaNum };
+      document.getElementById('modalTituloGuia').textContent =
+        `Guía #${guiaNum} · Grado ${proyectoActual.grado} (P${proyectoActual.periodo}) · Semana ${semanaObj.semana} - ${claseObj.clase}`;
+
+      renderizarHojaGuia();
+      document.getElementById('modalGuia').classList.add('visible');
+      document.getElementById('modalGuia').setAttribute('aria-hidden', 'false');
+    }
+
+    function renderizarHojaGuia() {
+      if (!proyectoActual || !guiaActualMeta) return;
+      const { grado, periodo, arq, malla, estSeleccionados, dbaSeleccionados } = proyectoActual;
+      const { semanaObj, claseObj, guiaNum } = guiaActualMeta;
+      const incluirDua = document.getElementById('checkDua').checked;
+
+      const estRef = estSeleccionados[0] ? `${estSeleccionados[0].factor}: ${estSeleccionados[0].enunciado}` : '';
+      const dbaRef = dbaSeleccionados[0] ? `DBA #${dbaSeleccionados[0].numero}: ${dbaSeleccionados[0].enunciado}` : '';
+
+      const bloqueDua = incluirDua ? `
+        <div class="guia-seccion">
+          <h3>♿ Apoyos DUA y Ruta Modular (Opciones flexibles)</h3>
+          <div class="guia-caja-dua">
+            <ul style="margin:0; padding-left:18px; color:#1e293b;">
+              <li><strong>Múltiples formas de comprender:</strong> Puedes apoyarte en el esquema del tablero, subrayar palabras clave con colores o pedir lectura guiada en voz alta en parejas.</li>
+              <li><strong>Múltiples formas de entregar:</strong> Si tienes dificultad con la extensión escrita, puedes presentar tu evidencia mediante un <em>mapa mental ilustrado</em>, un <em>cuadro comparativo</em> o una <em>explicación oral breve</em> al docente.</li>
+              <li><strong>Ruta modular (si llegaste hoy o faltaste a la sesión anterior):</strong> Esta guía es autocontenida. Empieza leyendo el recuadro <em>"Para comprender"</em> y concéntrate en completar el paso 1 y el producto mínimo: <strong>${claseObj.entrega}</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('contenidoHojaGuia').innerHTML = `
+        <div class="guia-encabezado">
+          <div class="guia-encabezado-top">
+            <h2>Guía de Trabajo de Aula · Lengua Castellana</h2>
+            <span class="guia-badge">GUÍA #${guiaNum} · SEMANA ${semanaObj.semana} · ${claseObj.clase.toUpperCase()}</span>
+          </div>
+          <div class="guia-meta-grid">
+            <div><strong>Grado:</strong> ${grado} · <strong>Periodo:</strong> ${periodo}</div>
+            <div><strong>Proyecto:</strong> ${arq.icono} ${arq.tituloBase}</div>
+            <div><strong>Tiempo estimado:</strong> ⏱️ ${claseObj.tiempo}</div>
+          </div>
+          <div class="guia-campos-estudiante">
+            <div><strong>Estudiante:</strong> ______________________________</div>
+            <div><strong>Curso:</strong> ________</div>
+            <div><strong>Fecha:</strong> ___/___/2026</div>
+          </div>
+        </div>
+
+        <div class="guia-seccion">
+          <h3>🎯 Propósito de la sesión</h3>
+          <div class="guia-caja">
+            <p style="margin:0 0 6px;"><strong>Objetivo:</strong> ${claseObj.objetivo}</p>
+            <p style="margin:0; font-size:0.83rem; color:#475569;"><strong>Tópico generativo:</strong> ${malla.topico_generativo}</p>
+            ${dbaRef ? `<p style="margin:4px 0 0; font-size:0.8rem; color:#475569;"><strong>Referente:</strong> ${dbaRef}</p>` : ''}
+            ${estRef ? `<p style="margin:2px 0 0; font-size:0.8rem; color:#475569;"><strong>Estándar:</strong> ${estRef}</p>` : ''}
+          </div>
+        </div>
+
+        <div class="guia-seccion">
+          <h3>📖 1. Para comprender (Explicación y claves del tema)</h3>
+          <div class="guia-caja">
+            <p style="margin:0 0 6px;">${claseObj.docente}</p>
+            <p style="margin:0; font-size:0.86rem; color:#334155;"><strong>Eje temático:</strong> ${claseObj.enfoque}.</p>
+          </div>
+        </div>
+
+        <div class="guia-seccion">
+          <h3>✏️ 2. Manos a la obra (Actividad paso a paso)</h3>
+          <div class="guia-caja">
+            <ol style="margin:0 0 10px; padding-left:20px;">
+              ${claseObj.estudiante.map(paso => `<li style="margin-bottom:5px;">${paso}</li>`).join('')}
+            </ol>
+            <div style="font-size:0.86rem;">
+              <strong>📌 Evidencia a entregar en esta clase:</strong> ${claseObj.entrega}
+            </div>
+            <div class="guia-espacio-trabajo">
+              Espacio para apuntes, esquema inicial o borrador en clase:
+            </div>
+          </div>
+        </div>
+
+        <div class="guia-seccion">
+          <h3>📦 3. Materiales de apoyo</h3>
+          <div class="guia-caja">
+            <ul style="margin:0; padding-left:18px; color:#1e293b;">
+              ${claseObj.material.map(m => `<li>${m}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        ${bloqueDua}
+
+        <div class="guia-cierre-grid">
+          <div class="guia-casilla-control" style="text-align:left;">
+            <strong>✅ Autoevaluación rápida</strong>
+            <div style="font-size:0.8rem; margin-top:4px;">
+              ⬜ Comprendí el tema &nbsp;&nbsp; ⬜ Terminé mi evidencia<br />
+              ¿Qué duda me queda? ___________________________
+            </div>
+          </div>
+          <div class="guia-casilla-control">
+            <strong>Sello (Teoría)</strong>
+            <span style="font-size:1.5rem;">${claseObj.esFinal ? '⭐' : '⬜'}</span>
+          </div>
+          <div class="guia-casilla-control">
+            <strong>Firma (Avance)</strong>
+            <span style="color:#64748b;">_______________</span>
+          </div>
+        </div>
+
+        <div class="guia-pie">
+          <span>Lengua Castellana · Grado ${grado} · Periodo ${periodo} · Guía #${guiaNum}</span>
+          <span>creado por LuzD-León</span>
+        </div>
+      `;
+    }
+
+    function cerrarModalGuia() {
+      document.getElementById('modalGuia').classList.remove('visible');
+      document.getElementById('modalGuia').setAttribute('aria-hidden', 'true');
+    }
+
+    function imprimirGuiaActual() {
+      document.body.classList.add('imprimiendo-guia');
+      const limpiar = () => {
+        document.body.classList.remove('imprimiendo-guia');
+        window.removeEventListener('afterprint', limpiar);
+      };
+      window.addEventListener('afterprint', limpiar);
+      window.print();
+      setTimeout(() => document.body.classList.remove('imprimiendo-guia'), 1500);
+    }
+
+    function descargarGuiaHTML() {
+      if (!proyectoActual || !guiaActualMeta) return;
+      const { grado, periodo } = proyectoActual;
+      const { guiaNum } = guiaActualMeta;
+      const hojaHTML = document.getElementById('contenidoHojaGuia').innerHTML;
+      const estilos = document.querySelector('style').innerHTML;
+      const cierreHead = '</' + 'head>';
+      const cierreBody = '</' + 'body>';
+      const cierreHtml = '</' + 'html>';
+
+      const docHTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía #${guiaNum} - Grado ${grado} - Periodo ${periodo}</title>
+  <style>
+    ${estilos}
+    body { background: #fff; padding: 16px; }
+    .hoja-guia { max-width: 840px; margin: 0 auto; padding: 16px; }
+  </style>
+${cierreHead}
+<body>
+  <div class="hoja-guia">${hojaHTML}</div>
+${cierreBody}
+${cierreHtml}`;
+
+      const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `guia-${guiaNum}-grado-${grado.replace('°', '')}-p${periodo}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     function descargarProyectoHTML() {
       if (!proyectoActual) return;
       const { grado, periodo, arq } = proyectoActual;
       const contenido = document.getElementById('resultados').cloneNode(true);
       const acciones = contenido.querySelector('.proyecto-acciones');
       if (acciones) acciones.remove();
+      contenido.querySelectorAll('.btn-guia-fila').forEach(b => b.remove());
 
       const estilos = document.querySelector('style').innerHTML;
       const cierreHead = '</' + 'head>';
@@ -1078,7 +1484,7 @@ ${cierreHead}
 <body>
   <div class="container">
     ${contenido.innerHTML}
-    <footer>Planeación ABP Lengua Castellana · Grado ${grado} · Periodo ${periodo} · Creado por LuzD-León</footer>
+    <footer>Planeación ABP Lengua Castellana · Grado ${grado} · Periodo ${periodo} · creado por LuzD-León</footer>
   </div>
 ${cierreBody}
 ${cierreHtml}`;
@@ -1230,6 +1636,11 @@ ${cierreHtml}`;
     document.getElementById('btnVariarRol').addEventListener('click', () => generarProyectoAutomatico(true));
     document.getElementById('proyGrado').addEventListener('change', () => generarProyectoAutomatico(false));
     document.getElementById('proyPeriodo').addEventListener('change', () => generarProyectoAutomatico(false));
+
+    document.getElementById('checkDua').addEventListener('change', renderizarHojaGuia);
+    document.getElementById('modalGuia').addEventListener('click', (e) => {
+      if (e.target.id === 'modalGuia') cerrarModalGuia();
+    });
 
     cargarDatos();
   </script>
