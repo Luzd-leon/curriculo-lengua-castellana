@@ -114,6 +114,10 @@
       background: var(--accent-alt);
       border-color: var(--accent-alt);
     }
+    .tab-btn.tab-recursos.active {
+      background: var(--success);
+      border-color: var(--success);
+    }
 
     .filtros {
       display: flex;
@@ -155,6 +159,8 @@
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn-copiar:hover { background: var(--accent-hover); }
     .btn-exito {
@@ -166,6 +172,8 @@
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn-exito:hover { background: var(--success-hover); }
 
@@ -206,6 +214,9 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
       border-left: 4px solid var(--accent);
+    }
+    .card.card-recurso {
+      border-left-color: var(--success);
     }
     .badges { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; flex-wrap: wrap; }
     .badge-grado { background: var(--badge-grado-bg); color: var(--badge-grado-text); padding: 3px 8px; border-radius: 4px; }
@@ -355,6 +366,7 @@
       <button id="tabDba" class="tab-btn">DBA (Derechos Básicos)</button>
       <button id="tabMallas" class="tab-btn">Malla Curricular</button>
       <button id="tabProyecto" class="tab-btn tab-proyecto">🚀 Generar Proyecto</button>
+      <button id="tabRecursos" class="tab-btn tab-recursos">📚 Recursos</button>
     </div>
 
     <div id="barraFiltros" class="filtros">
@@ -373,6 +385,13 @@
         <option value="2">Periodo 2</option>
         <option value="3">Periodo 3</option>
         <option value="4">Periodo 4</option>
+      </select>
+      <select id="filtroTipo" style="display: none;">
+        <option value="">Todos los tipos</option>
+        <option value="Lectura">Lectura</option>
+        <option value="Referencia">Referencia</option>
+        <option value="Multimedia">Multimedia</option>
+        <option value="Herramienta">Herramienta</option>
       </select>
       <input type="text" id="buscador" placeholder="Buscar palabra clave..." />
       <button id="btnGenerar" class="btn-generar">🎲 Generar 2 propósitos</button>
@@ -416,6 +435,7 @@
     let estandares = [];
     let dbas = [];
     let mallas = [];
+    let recursos = [];
     let vistaActual = 'estandares';
     let propositosActuales = [];
     let indiceRolExtra = 0;
@@ -505,14 +525,16 @@
 
     async function cargarDatos() {
       try {
-        const [resEst, resDba, resMallas] = await Promise.all([
+        const [resEst, resDba, resMallas, resRec] = await Promise.all([
           fetch('./data/estandares.json'),
           fetch('./data/dba.json'),
-          fetch('./data/mallas.json')
+          fetch('./data/mallas.json'),
+          fetch('./data/recursos.json')
         ]);
         estandares = await resEst.json();
         dbas = await resDba.json();
         mallas = await resMallas.json();
+        recursos = await resRec.json();
 
         document.getElementById('proyGrado').innerHTML = gradosIndividuales
           .map(g => `<option value="${g}" ${g === '7°' ? 'selected' : ''}>Grado ${g}</option>`)
@@ -522,7 +544,7 @@
         mostrarResultados();
       } catch (err) {
         document.getElementById('resultados').innerHTML =
-          '<p>Error cargando los archivos JSON. Verifica que <code>estandares.json</code>, <code>dba.json</code> y <code>mallas.json</code> estén guardados sin errores de sintaxis y abre el visor con Live Server.</p>';
+          '<p>Error cargando los archivos JSON. Verifica que los archivos en <code>data/</code> estén guardados sin errores de sintaxis y abre el visor con Live Server.</p>';
       }
     }
 
@@ -544,14 +566,28 @@
       const selectGrado = document.getElementById('filtroGrado');
       const selectFactor = document.getElementById('filtroFactor');
       const selectPeriodo = document.getElementById('filtroPeriodo');
+      const selectTipo = document.getElementById('filtroTipo');
+      const btnGenerar = document.getElementById('btnGenerar');
 
-      const listaGrados = vistaActual === 'estandares' ? gradosEstandares : gradosIndividuales;
-      selectGrado.innerHTML = '<option value="">Todos los grados</option>' +
-        listaGrados.map(g => `<option value="${g}">${g}</option>`).join('');
+      if (vistaActual === 'estandares') {
+        selectGrado.innerHTML = '<option value="">Todos los grados</option>' +
+          gradosEstandares.map(g => `<option value="${g}">${g}</option>`).join('');
+      } else if (vistaActual === 'recursos') {
+        const gradosRec = ['Todos', '1°-3°', '4°-5°', '6°', '7°', '8°', '9°', '10°', '11°'];
+        selectGrado.innerHTML = '<option value="">Todos los grados</option>' +
+          gradosRec.map(g => `<option value="${g}">${g === 'Todos' ? 'Transversales (1° a 11°)' : 'Grado ' + g}</option>`).join('');
+      } else {
+        selectGrado.innerHTML = '<option value="">Todos los grados</option>' +
+          gradosIndividuales.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
 
       selectFactor.style.display = vistaActual === 'estandares' ? 'inline-block' : 'none';
       selectPeriodo.style.display = vistaActual === 'mallas' ? 'inline-block' : 'none';
+      selectTipo.style.display = vistaActual === 'recursos' ? 'inline-block' : 'none';
+      btnGenerar.style.display = vistaActual === 'recursos' ? 'none' : 'inline-block';
+
       selectPeriodo.value = '';
+      selectTipo.value = '';
       document.getElementById('panelPropositos').classList.remove('visible');
     }
 
@@ -561,6 +597,7 @@
       document.getElementById('tabDba').classList.toggle('active', vistaActual === 'dba');
       document.getElementById('tabMallas').classList.toggle('active', vistaActual === 'mallas');
       document.getElementById('tabProyecto').classList.toggle('active', vistaActual === 'proyecto');
+      document.getElementById('tabRecursos').classList.toggle('active', vistaActual === 'recursos');
       document.getElementById('buscador').value = '';
       configurarFiltros();
 
@@ -575,6 +612,7 @@
       const grado = document.getElementById('filtroGrado').value;
       const factor = document.getElementById('filtroFactor').value;
       const periodo = document.getElementById('filtroPeriodo').value;
+      const tipo = document.getElementById('filtroTipo').value;
       const texto = document.getElementById('buscador').value.toLowerCase();
       const contenedor = document.getElementById('resultados');
       const contador = document.getElementById('contador');
@@ -669,6 +707,40 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn-copiar" onclick="copiarItem(${i})">Copiar periodo</button>
               <button class="btn-generar" onclick="abrirProyectoDesdeMalla('${m.grado}', ${m.periodo})">🚀 Generar proyecto de este periodo</button>
+            </div>
+          </div>
+        `).join('');
+        window._filtrados = filtrados;
+
+      } else if (vistaActual === 'recursos') {
+        const filtrados = recursos.filter(r => {
+          const okGrado = !grado || r.grado === grado;
+          const okTipo = !tipo || r.tipo === tipo;
+          const okTexto = !texto ||
+            r.titulo.toLowerCase().includes(texto) ||
+            r.descripcion.toLowerCase().includes(texto) ||
+            r.tipo.toLowerCase().includes(texto);
+          return okGrado && okTipo && okTexto;
+        });
+
+        contador.textContent = `Mostrando ${filtrados.length} recursos`;
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = '<p>No se encontraron recursos con esos filtros.</p>';
+          return;
+        }
+
+        contenedor.innerHTML = filtrados.map((r, i) => `
+          <div class="card card-recurso">
+            <div class="badges">
+              <span class="badge-grado">${r.grado === 'Todos' ? '1° a 11°' : 'Grado ' + r.grado}</span>
+              <span class="badge-factor">${r.tipo}</span>
+              ${r.periodo > 0 ? `<span class="badge-factor">Periodo ${r.periodo}</span>` : ''}
+            </div>
+            <div class="enunciado">${r.titulo}</div>
+            <p style="margin:0 0 14px; color:var(--text-muted);">${r.descripcion}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn-exito" href="${r.url}" target="_blank" rel="noopener noreferrer">🔗 Abrir recurso</a>
+              <button class="btn-copiar" onclick="copiarItem(${i})">Copiar enlace</button>
             </div>
           </div>
         `).join('');
@@ -1126,8 +1198,10 @@ ${cierreHtml}`;
         texto = `[${item.grupo_grados} - ${item.factor}]\n${item.enunciado}\n- ` + item.subprocesos.join('\n- ');
       } else if (vistaActual === 'dba') {
         texto = `[Grado ${item.grado} - DBA #${item.numero}]\n${item.enunciado}\nEvidencias:\n- ` + item.evidencias.join('\n- ');
-      } else {
+      } else if (vistaActual === 'mallas') {
         texto = `[Grado ${item.grado} - Periodo ${item.periodo}]\nTópico: ${item.topico_generativo}\n\nÁmbitos:\n- ${item.ambitos_conceptuales.join('\n- ')}\n\nDesempeños:\n- ${item.desempenos.join('\n- ')}`;
+      } else {
+        texto = `${item.titulo} (${item.tipo})\n${item.descripcion}\n${item.url}`;
       }
       navigator.clipboard.writeText(texto);
       alert('Copiado al portapapeles');
@@ -1137,10 +1211,12 @@ ${cierreHtml}`;
     document.getElementById('tabDba').addEventListener('click', () => cambiarVista('dba'));
     document.getElementById('tabMallas').addEventListener('click', () => cambiarVista('mallas'));
     document.getElementById('tabProyecto').addEventListener('click', () => cambiarVista('proyecto'));
+    document.getElementById('tabRecursos').addEventListener('click', () => cambiarVista('recursos'));
 
     document.getElementById('filtroGrado').addEventListener('change', mostrarResultados);
     document.getElementById('filtroFactor').addEventListener('change', mostrarResultados);
     document.getElementById('filtroPeriodo').addEventListener('change', mostrarResultados);
+    document.getElementById('filtroTipo').addEventListener('change', mostrarResultados);
     document.getElementById('buscador').addEventListener('input', mostrarResultados);
 
     document.getElementById('btnGenerar').addEventListener('click', generarPropositos);
